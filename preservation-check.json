@@ -1,0 +1,28 @@
+{
+  "baselineArchive": "ANI-DRIVE-Smooth-AI-v1.5.zip",
+  "version": "1.6.0",
+  "checks": 20,
+  "unchanged": [
+    "source/web/render.js",
+    "source/engine/main.cpp",
+    "source/engine/vehicle.hpp",
+    "source/shaders/truck.vert",
+    "source/shaders/truck.frag",
+    "source/web/vehicles.js",
+    "game/assets/RALLY-38-rm.webp",
+    "game/assets/RALLY-38.webp",
+    "game/assets/UNITE-rm.webp",
+    "game/assets/UNITE.webp",
+    "game/assets/buggy-far.bin",
+    "game/assets/buggy-full.bin",
+    "game/assets/buggy-mid.bin",
+    "game/assets/scout-far.bin",
+    "game/assets/scout-mid.bin",
+    "game/assets/supercar-far.bin",
+    "game/assets/supercar-full.bin",
+    "game/assets/supercar-mid.bin",
+    "game/assets/truck.bin",
+    "game/core.wasm"
+  ],
+  "result": "PASS: original player engine/renderer, vehicle meshes and source texture files preserved byte-for-byte from 1.5. New Veloce palette is a deliberate runtime material-only adjustment."
+}

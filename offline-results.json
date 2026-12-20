@@ -1,0 +1,31 @@
+{
+  "ready": {
+    "title": "ANI DRIVE \u2014 English + Smarter Racing",
+    "state": "home",
+    "coins": 500,
+    "body": "home",
+    "webgl": true,
+    "torque": 1,
+    "hubCards": 3
+  },
+  "detailedModel": {
+    "triangles": 358346,
+    "glError": 0
+  },
+  "navigation": {
+    "complete": true,
+    "rivals": 2,
+    "navigation": true
+  },
+  "mobile": {
+    "width": 390,
+    "viewport": 390,
+    "canvas": [
+      390,
+      844
+    ]
+  },
+  "errors": [],
+  "httpErrors": [],
+  "method": "File URL; original Low preset, software WebGL and test-only emulated 2048 texture capability. RAF frozen after initial load; manual mobile home render. Not an actual phone benchmark."
+}

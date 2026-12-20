@@ -1,0 +1,315 @@
+{
+  "version": "1.4.0",
+  "method": "All 12 real-terrain events, Club, 20Hz normal race simulation. Per-tick absolute pose/control differences; yaw acceleration rad/s², speed jerk m/s³. Start first 1s and finish discontinuities excluded. Not a phone/rendering benchmark.",
+  "unfinished": 0,
+  "averageFinish": 146.62794117647414,
+  "recoveries": 0,
+  "emergencyDecelerationTicks": 27,
+  "hardStops": 0,
+  "summary": {
+    "steer": {
+      "mean": 0.025201223189736423,
+      "p95": 0.10587992214711883,
+      "p99": 0.5206046450356894,
+      "max": 1.1
+    },
+    "pitch": {
+      "mean": 0.044757340055349835,
+      "p95": 0.21748930944065586,
+      "p99": 0.32575983997865954,
+      "max": 0.8158685995704291
+    },
+    "roll": {
+      "mean": 0.06643204155331342,
+      "p95": 0.3304314030055826,
+      "p99": 0.5163800115409903,
+      "max": 1.0704720372793057
+    },
+    "height": {
+      "mean": 0.07342139411442715,
+      "p95": 0.33166554700347817,
+      "p99": 0.5754683665951426,
+      "max": 1.3365545039182418
+    },
+    "yawAcceleration": {
+      "mean": 3.8607556829826684,
+      "p95": 36.971546623437135,
+      "p99": 83.99999999999999,
+      "max": 84.00000000000034
+    },
+    "jerk": {
+      "mean": 37.306711256374825,
+      "p95": 153.99999999999991,
+      "p99": 153.99999999999991,
+      "max": 3078.775541815445
+    }
+  },
+  "events": [
+    {
+      "level": "level-1",
+      "limit": 180,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 0,
+      "cars": [
+        {
+          "finish": 92.09999999999691,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 98.24999999999656,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    },
+    {
+      "level": "level-2",
+      "limit": 240,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 0,
+      "cars": [
+        {
+          "finish": 100.19999999999645,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 107.39999999999604,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    },
+    {
+      "level": "level-3",
+      "limit": 180,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 0,
+      "cars": [
+        {
+          "finish": 86.39999999999723,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 93.24999999999685,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 100.14999999999645,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    },
+    {
+      "level": "level-4",
+      "limit": 270,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 1,
+      "cars": [
+        {
+          "finish": 94.59999999999677,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 109.8999999999959,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 117.44999999999547,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    },
+    {
+      "level": "level-5",
+      "limit": 240,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 0,
+      "cars": [
+        {
+          "finish": 87.29999999999718,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 93.64999999999682,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 100.49999999999643,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    },
+    {
+      "level": "level-6",
+      "limit": 270,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 3,
+      "cars": [
+        {
+          "finish": 89.84999999999704,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 97.4499999999966,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 102.99999999999629,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    },
+    {
+      "level": "level-7",
+      "limit": 270,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 0,
+      "cars": [
+        {
+          "finish": 100.59999999999643,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 108.69999999999597,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 117.54999999999546,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    },
+    {
+      "level": "level-8",
+      "limit": 330,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 4,
+      "cars": [
+        {
+          "finish": 149.94999999999985,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 155.000000000001,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 161.95000000000258,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    },
+    {
+      "level": "level-9",
+      "limit": 510,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 0,
+      "cars": [
+        {
+          "finish": 186.05000000000805,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 199.9000000000112,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 214.50000000001452,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    },
+    {
+      "level": "level-10",
+      "limit": 630,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 5,
+      "cars": [
+        {
+          "finish": 244.10000000002125,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 257.6500000000243,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 276.6000000000286,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    },
+    {
+      "level": "level-11",
+      "limit": 510,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 9,
+      "cars": [
+        {
+          "finish": 158.5500000000018,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 169.1500000000042,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 178.15000000000626,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    },
+    {
+      "level": "level-12",
+      "limit": 630,
+      "blockedSamples": 0,
+      "emergencyDecelerationTicks": 5,
+      "cars": [
+        {
+          "finish": 230.50000000001816,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 242.80000000002096,
+          "recoveries": 0,
+          "hardStops": 0
+        },
+        {
+          "finish": 262.20000000002534,
+          "recoveries": 0,
+          "hardStops": 0
+        }
+      ]
+    }
+  ]
+}

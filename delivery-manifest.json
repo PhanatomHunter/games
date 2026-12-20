@@ -1,0 +1,15 @@
+{
+  "edition": "ANI DRIVE \u2014 Race Navigation + Competitive AI 1.6.0",
+  "htmlBytes": 47172823,
+  "htmlSha256": "69be5bc9c3f8c7b01f1fe32226f0d2b8bc1726107c8b2f85f250410900754192",
+  "tests": "140/140 PASS",
+  "raceMap": "PASS: minimap/full course, lap/gate/position/time, directional chevrons, rivals, finish marker, course-aware bearing, persistent wrong-way warning",
+  "mapInteraction": "PASS: real Tab interaction, paused timer, two-lap/reverse layouts, 390px layout without overflow, HUD hidden on map, free-roam restoration",
+  "rivalPace": "Cruise .95 / Club 1.20 / Pro 1.45 event pace; REDLINE 1.02, DUST FOX 1.00, SAND VIPER .94 personalities; no player-position rubberbanding",
+  "competitionComparison": "Club 34/34 finish; average 149.14 -> 131.51s (11.82% shorter); every course average improves; zero sampled blocked-cell entries",
+  "tradeoffs": "Faster pace raises reverse/replan recoveries from 5 to 14 in Club comparison; emergency stops still occur",
+  "redVeloce": "358346 full triangles retained; refined lacquer-red paint, metal and dark carbon palette; gold alternate retained",
+  "offline": "PASS: final self-contained HTML file URL tested with full new race map, warning and material/model rendering; no page/WebGL errors",
+  "preservation": "20 original player/source/geometry/texture files match 1.5; see preservation-check.json",
+  "limits": "Deterministic local arcade racing agents, not neural-network learning or independent native player physics. Software-WebGL checks, not real-phone FPS or perfection guarantees."
+}

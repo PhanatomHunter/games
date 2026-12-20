@@ -1,0 +1,61 @@
+{
+  "motion": {
+    "changedBetweenTicks": {
+      "height": 3770,
+      "pitch": 3900,
+      "roll": 3830,
+      "wheels": 3915
+    },
+    "maxSteerStep": 0.09500000000000003,
+    "maxYawAcceleration": 14.000000000000004,
+    "maxSubframePositionStep": 0.06075566810511187,
+    "maxGroundError": 0.0365387046008325,
+    "blockedSamples": 0,
+    "poses": [
+      {
+        "finite": true,
+        "renderHeight": 0.7833365201950073,
+        "drawHeight": 0.7833364972706739,
+        "articulation": [
+          0.09330901503562927,
+          -0.013130527921020985,
+          -0.000856065540574491,
+          0.004469927866011858
+        ]
+      },
+      {
+        "finite": true,
+        "renderHeight": -0.8640636801719666,
+        "drawHeight": -0.8640636519180234,
+        "articulation": [
+          0.017050443217158318,
+          0.004765904508531094,
+          0.01923086866736412,
+          0.010237106122076511
+        ]
+      }
+    ],
+    "cars": [
+      {
+        "moved": 71.6361760435177,
+        "mode": "RACING",
+        "speed": 5.371943862287126
+      },
+      {
+        "moved": 109.50097984373458,
+        "mode": "RACING",
+        "speed": 6.654800876081223
+      }
+    ],
+    "glError": 0,
+    "navigation": true
+  },
+  "pause": "PASS",
+  "mobile": {
+    "width": 390,
+    "viewport": 390,
+    "english": true
+  },
+  "errors": [],
+  "method": "Software WebGL, original Low preset and test-only 2048 texture cap. RAF frozen after load. 2400 synthetic 120Hz updates (20 seconds) with a parked player, rival body/wheel matrix checks, one rendered race close-up. Not human playtesting or real-phone FPS proof."
+}

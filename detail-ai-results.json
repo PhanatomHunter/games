@@ -1,0 +1,79 @@
+{
+  "models": {
+    "veloce": {
+      "triangles": 358346,
+      "bytes": 11047472,
+      "glError": 0,
+      "model": "supercar"
+    },
+    "nomad": {
+      "triangles": 341794,
+      "bytes": 7354228,
+      "glError": 0,
+      "model": "buggy"
+    },
+    "scout": {
+      "triangles": 645214,
+      "bytes": 29434068,
+      "glError": 0,
+      "model": "scout"
+    }
+  },
+  "navigation": {
+    "complete": true,
+    "stats": {
+      "tilesSampled": 42,
+      "cells": 10752,
+      "searches": 7,
+      "expanded": 3244,
+      "unroutable": 0
+    },
+    "points": 7,
+    "ai": {
+      "cars": 2,
+      "ticks": 0,
+      "terrainCache": 4,
+      "terrainSamples": 4,
+      "rateHz": 20,
+      "navigation": true,
+      "recoveries": 0,
+      "overtakes": 0
+    },
+    "pace": 8.362
+  },
+  "race": {
+    "glError": 0,
+    "rivalBytes": 21960834,
+    "drawnRivalTriangles": 384632,
+    "cars": [
+      {
+        "x": 42.75541547205762,
+        "z": 134.96633982587178,
+        "mode": "RACING",
+        "intent": "RACING LINE",
+        "speed": 5.8024388350023255
+      },
+      {
+        "x": 63.55182560189322,
+        "z": 141.10964296287958,
+        "mode": "RACING",
+        "intent": "RACING LINE",
+        "speed": 7.323222602850146
+      }
+    ],
+    "hud": "FIRST DUST / P3 OF 3 / LAP 1"
+  },
+  "finish": {
+    "tab": "results",
+    "stars": 3,
+    "reward": 330,
+    "next": "level-2"
+  },
+  "mobile": {
+    "width": 390,
+    "viewport": 390,
+    "difficulty": "PRO"
+  },
+  "errors": [],
+  "method": "Constrained software WebGL, original Low preset, emulated MAX_TEXTURE_SIZE 2048; RAF frozen after load, manual render calls and synthetic AI updates. No actual-phone FPS claim."
+}

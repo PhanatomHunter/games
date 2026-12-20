@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#221e1b">
+<title>ANI DRIVE — Race Navigation + Competitive AI</title>
+<meta name="description" content="Race AI rivals through twelve championship levels. Upgrade four vehicles, earn stars and explore eight desert destinations.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ANI DRIVE · CHAMPIONSHIP EDITION">
+<meta property="og:description" content="Race AI rivals through twelve championship levels. Upgrade four vehicles, earn stars and explore eight desert destinations.">
+<meta property="og:image" content="https://freeboxwork.github.io/dust-ridge/cover.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="ANI DRIVE and an expedition vehicle in a red sandstone canyon">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5826' d='M0 0H64V64H0z'/%3E%3Cpath fill='%23191b1d' d='M5 53L24 17H35L16 53ZM22 53L43 12H55L34 53ZM40 53L55 25H62L49 53Z'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Race;src:url(assets/barlow-condensed-latin-900-italic.woff2);font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:Gauge;src:url(assets/barlow-condensed-latin-800-normal.woff2);font-weight:800;font-display:swap}
+@font-face{font-family:Block;src:url(assets/russo-one-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:K;src:url(assets/pretendard.woff2);font-weight:100 900;font-display:swap}
+:root{--dark:#1d1c1e;--black:#141619;--warm:#fff6e6;--tangerine:#ff5925;--gold:#ffad34;--ui:min(1vw,1.83vh);--edge:clamp(16px,2.65vmin,50px);color-scheme:dark}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body,html{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:var(--black);color:var(--warm);font-family:K,system-ui,sans-serif;font-weight:650;touch-action:none;overscroll-behavior:none}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button{border:0;padding:0;background:none;transition:transform .14s,filter .14s,color .14s,background .14s;white-space:nowrap;touch-action:none}
+button:active{transform:scale(.96)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+button svg,i[data-icon] svg,button i[data-icon],.caption i,.bearing i,.photo-tag i,.orbit-hint i,.tilt i{display:block;flex-shrink:0;width:1.22em;height:1.22em}
+svg{overflow:visible}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+#scene,.layer,#loader,#shade,.shutter{position:fixed;inset:0;display:block;width:100%;height:100%}
+#scene{transition:opacity .21s}
+#scene.scouting{opacity:.57}
+#scene{outline:none;cursor:grab;touch-action:none}
+#scene:active{cursor:grabbing}
+.layer{pointer-events:none;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+body[data-state=home] #home button,body[data-state=drive] #driving button,body[data-state=survey] #survey button,body[data-state=photo] #photoTools button{pointer-events:auto}
+#shade{background:linear-gradient(90deg,rgba(47,26,13,.17),transparent 49%),linear-gradient(0deg,rgba(29,18,12,.27),transparent 21%),radial-gradient(ellipse at 65% 40%,transparent 53%,#41200822);pointer-events:none;transition:opacity .42s;opacity:0}
+body[data-state=home] #shade{opacity:1}
+body[data-state=home] #home,body[data-state=drive]:not(.clean) #driving,body[data-state=photo] #photoTools{visibility:visible;opacity:1}
+#loader{background:radial-gradient(ellipse at 55% 35%,#543326,#251d1a 60%,#151516);display:grid;place-items:center;transition:opacity .42s,visibility .42s;z-index:15}
+body:not([data-state=loading]) #loader{opacity:0;visibility:hidden;pointer-events:none}
+.loading-logo{width:min(56vw,65vh);text-align:center}
+.loadrail{width:85%;height:5px;transform:skewX(-18deg);background:#ffffff23;margin:7.5% auto 2%}
+#loaded{display:block;width:2%;height:100%;background:var(--tangerine);transition:width .2s}
+.loadline{font-size:clamp(12px,1.72vmin,22px);display:flex;width:85%;margin:auto;justify-content:space-between;gap:18px;text-align:left;line-height:1.45}
+#percent{font:800 1.16em Gauge;color:var(--gold)}
+#retry{margin:2em auto;padding:.8em 1.6em;background:var(--tangerine);color:#191715}
+.mark svg{display:block;width:100%;height:auto;filter:drop-shadow(.07em .22em .07em #45180140)}
+.tools{position:absolute;display:flex;gap:.49em;font-size:clamp(16px,2.3vmin,32px);top:max(var(--edge),env(safe-area-inset-top));right:max(calc(var(--edge)*1.43),env(safe-area-inset-right));filter:drop-shadow(0 .14em .08em #2b140839)}
+.tools button,.action,.close{display:flex;align-items:center;justify-content:center;background:#17191ce8;color:var(--warm);transform:skew(-9deg);border:1px solid #fff1d83b;box-shadow:inset 0 -2px #0003;border-radius:.18em}
+.tools button,.close{width:2.35em;height:2.18em}
+.home-tools button,.stepper button,dialog button:not(.close){position:relative}
+.home-tools [data-action=audio].awaiting{width:auto;gap:.49em;padding:0 .67em;color:var(--gold);border-color:#ffb938b0}
+.home-tools [data-action=audio].awaiting:after{content:'Enable sound';font-size:.8em;transform:skew(9deg);font-weight:850}
+.press-streak{position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:4;background:linear-gradient(112deg,transparent 36%,#ffdf9755 40%,#fff9d5af 43%,transparent 43.5% 45%,#fff3cb86 45.5% 46%,transparent 46.5%) no-repeat;background-size:240% 100%;box-shadow:inset 0 0 0 1.6px #fff3bcbb}
+@media(hover:hover){.home-tools [data-action=audio].awaiting:hover{color:var(--dark)}}
+.tools button>svg,.close>svg{transform:skew(9deg);width:1.075em;height:1.075em}
+.tools button:active,.close:active{transform:skew(-9deg) scale(.9)}
+@media (hover:hover){.tools button:hover,.action:hover,.close:hover{background:var(--warm);color:var(--black);transform:skew(-9deg) translateY(-2px)}}
+.garage-left{position:absolute;left:max(4.62vw,env(safe-area-inset-left));top:50%;transform:translateY(-50%);width:calc(24.05*var(--ui));display:flex;flex-direction:column;gap:5.9vh;gap:min(5.9vh,4.7vw)}
+.garage-left>.mark{width:135%;margin-left:-12%;transform:translateY(-1%);font-size:calc(1.3*var(--ui))}
+#setup{display:flex;flex-direction:column;gap:calc(1.54*var(--ui));position:relative;isolation:isolate;filter:drop-shadow(0 3px 2px #2c100430)}
+#setup::before{content:"";position:absolute;inset:-10% -14% -23% -36%;z-index:-1;background:radial-gradient(ellipse at 46% 55%,#2b171174,#24170f40 53%,transparent 73%);pointer-events:none}
+.caption{display:flex;align-items:center;font-weight:840;font-size:clamp(13px,calc(1.14*var(--ui)),26px);gap:.49em;margin:0 0 .56em;letter-spacing:-.025em;color:#fffaf0;text-shadow:0 1px 3px #281407,0 0 8px #2d100588}
+.caption i{font-size:.92em}
+.caption span{flex:1;height:1.1px;margin:0 .15em;background:linear-gradient(to right,#fff6e6b3,#fff6e685)}
+.caption b{font:800 .92em Gauge;letter-spacing:.1em}
+#paintRow{display:grid;grid-template-columns:1fr 1fr;gap:5.4%;padding:0 1%}
+.paint{background:#19191beF;position:relative;transform:skew(-9deg);border-radius:calc(.23*var(--ui));height:calc(5.15*var(--ui));min-height:52px;display:flex;flex-direction:column;overflow:visible;box-shadow:0 0 0 1.5px #181617,0 3px 0 #141313;outline:1px solid #fff3;outline-offset:-1px}
+.paint strong{font:italic 900 clamp(14px,calc(1.41*var(--ui)),32px)/1 Race;letter-spacing:.044em;display:grid;place-items:center;flex:1;align-self:center;transform:skew(9deg)}
+.paint .finish{height:55%;position:relative;width:100%;overflow:hidden;border-radius:inherit}
+.unite .finish{background:#be2820}
+.unite .finish span:nth-child(1){position:absolute;inset:0;background:linear-gradient(43deg,#222 0 18%,#fff1d6 18.5% 24%,transparent 24.5% 57%,#fff1d6 57.4% 63%,#272628 63.4% 72%,#fff1d6 72.4% 79%,transparent 79.4%)}
+.rally .finish{background:linear-gradient(113deg,#fff0d3 0 18%,#ee6410 18.5% 24%,#fff0d3 24.4% 30%,#ff710d 30.4% 70%,#ff801a 71%)}
+.rally .finish span:nth-child(1):after{content:'38';position:absolute;left:41%;top:50%;transform:translateY(-50%);font:italic 900 calc(2.5*var(--ui))/1 Race;color:#fff4dc}
+.finish span:nth-child(2){position:absolute;inset:0;background:linear-gradient(0deg,#2e170c24,transparent 49%,#fff1de24)}
+.paint .finish i{transform:skew(9deg);position:absolute;top:10%;right:3%;background:var(--warm);border-radius:100%;color:#211e1b;display:grid;place-items:center;font-size:calc(1.1*var(--ui));width:1.46em;height:1.46em}
+.paint .finish i svg{width:1.05em;height:1.05em}
+.paint[aria-pressed=false] i{display:none}
+.paint[aria-pressed=false]{filter:brightness(.87)}
+.paint[aria-pressed=true]{box-shadow:0 0 0 2px #1b1818,0 0 0 5px #fff3d7,0 0 0 7px #211a18,0 6px 0 4px #19191b;outline:none}
+.paint:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+.paint:hover{filter:brightness(1.07);transform:skew(-9deg) translateY(-2px)}
+.location{margin:0 1%;height:calc(3.95*var(--ui));min-height:42px}
+.stepper{display:flex;align-items:stretch;justify-content:space-between;background:#1a1b1df5;border-radius:calc(.24*var(--ui));border:1px solid #171513;outline:1px solid #fff2;outline-offset:-2px;transform:skew(-8deg);box-shadow:0 .18em 0 #131313;overflow:hidden}
+.stepper button{flex:1;display:flex;align-items:center;justify-content:center}
+.stepper button:focus-visible{outline-offset:-3px}
+.stepper button[data-icon]{flex:0 0 15%;background:#ffffff07}
+.stepper button svg{transform:skew(8deg);width:calc(1.4*var(--ui));height:calc(1.4*var(--ui))}
+.stepper button:hover{color:var(--gold);background:#fff2}
+#location{gap:8%;font-size:clamp(15px,calc(1.47*var(--ui)),38px);letter-spacing:-.044em}
+#location strong{font-weight:875;transform:skew(8deg)}
+.rating{display:flex;gap:.13em;align-items:flex-end;transform:skew(-4deg);font-size:.79em}
+.rating i{display:block;width:.29em;background:#585553;height:.42em}
+.rating i:nth-child(2){height:.6em}
+.rating i:nth-child(3){height:.8em}
+.rating i:nth-child(4){height:1em}
+.rating i.on{background:var(--gold)}
+.primary{position:relative;display:flex;align-items:center;justify-content:center;gap:.72em;z-index:1;margin:calc(.54*var(--ui)) 0 0;min-height:52px;height:calc(5.05*var(--ui));border-radius:.14em;font-size:clamp(21px,calc(2.1*var(--ui)),51px);font-weight:950;letter-spacing:-.055em;transform:skew(-9deg);color:#201d1b;background:linear-gradient(105deg,#ffad2e,#ff8722 65%,#ff6b22);box-shadow:0 .17em #221d1b,0 0 0 .103em #201c1b,inset 0 -.116em 0 #ae421f77,inset 0 .055em #ffd887ab;overflow:hidden}
+.primary b{font-weight:950;margin-right:.34em}
+.primary:before,.primary:after{content:"";position:absolute;width:12%;height:150%;transform:skew(-18deg);background:#ffe59a49;z-index:-1;left:-7%;box-shadow:.19em 0 0 #cb602199}
+.primary:after{left:auto;right:-1%;width:21%;background:#f1631b78;box-shadow:-.18em 0 #ffbd5942}
+.primary i{position:absolute;right:.56em;color:#231e1a;transform:skew(9deg);font-size:.92em}
+.primary kbd{color:#2c241b;background:none;box-shadow:none;position:absolute;left:1.45em;border:.122em solid #4b2b21ad;border-radius:.2em;transform:skew(9deg);font:800 .38em/1 Gauge;padding:.35em .36em;letter-spacing:.07em}
+.primary:hover{filter:brightness(1.105);transform:skew(-9deg) translateY(-3px)}
+.primary:active{transform:skew(-9deg) translateY(3px)}
+.orbit-hint,.action,.photo-tag,.photoHelp{display:flex;align-items:center;gap:.6em;font-weight:750;font-size:clamp(13px,1.66vmin,26px)}
+.orbit-hint{position:absolute;bottom:5.2%;left:62.5%;transform:translateX(-50%);text-shadow:0 1px 4px #37190b;letter-spacing:-.013em;color:#fffaed}
+.orbit-hint i{font-size:1.19em;filter:drop-shadow(0 1px 2px #59301e)}
+.action{padding:.88em 1.16em;font-weight:800}
+.action i{transform:skew(9deg)}
+.view-car{position:absolute;right:calc(var(--edge)*1.6);bottom:3.65%;background:#201d1ddd}
+.shutter{background:#161719;opacity:0;pointer-events:none;z-index:10;transition:opacity .21s}
+body.transition .shutter{opacity:1;pointer-events:auto}
+#notice{position:absolute;pointer-events:none;opacity:0;top:13.3%;left:50%;padding:.65em 1.5em;transform:translate(-50%,-.46em) skew(-7deg);background:#191b1ef0;box-shadow:-4px 0 var(--tangerine);font-weight:800;font-size:clamp(13px,1.85vmin,27px);white-space:nowrap;transition:.2s}
+#notice.active{opacity:1;transform:translate(-50%,0) skew(-7deg)}
+#overturned{position:absolute;left:50%;top:62%;transform:translateX(-50%) skew(-6deg);border:2px solid var(--gold);background:#1c1918ed;box-shadow:0 .18em #171417,0 .26em .5em #271a1552;gap:.46em;letter-spacing:-.02em}
+#overturned svg{color:var(--gold)}
+#overturned kbd{color:var(--dark);background:var(--gold);font:900 1em Gauge;padding:.09em .41em;box-shadow:0 2px #a25817;border:none;margin:0 0 0 .4em}
+#overturned:active{scale:.98}
+@media(max-height:480px){#overturned{top:53%;padding:.61em .8em}}
+@media(max-width:355px){#overturned{font-size:11px;padding:.7em}}
+#photoTools .photo-tag{position:absolute;left:var(--edge);top:var(--edge);padding:.6em 1.1em;border-left:4px solid var(--gold);background:#191a1be6}
+.toolbox{position:absolute;right:var(--edge);bottom:var(--edge);display:flex;gap:.7em}
+.photoHelp{text-shadow:0 1px 4px #251207;margin-right:1em}
+kbd{display:inline-block;font-family:K,sans-serif;border:1px solid #ffffff9e;border-radius:4px;padding:.18em .42em;min-width:1.73em;text-align:center;margin-right:.09em;font-size:.87em;font-weight:800;background:#ffffff12;box-shadow:0 1px #fff5}
+
+#driving{--size:clamp(12px,1.84vmin,28px);font-size:var(--size)}
+.drive-tools{font-size:1.06em}
+#telemetry,#speedHud{position:absolute;bottom:calc(var(--edge) * 1.47);text-shadow:0 2px 5px #160b0499}
+#telemetry{left:calc(var(--edge)*1.56);display:flex;align-items:center;gap:1.1em}
+#telemetry:before,#speedHud:before{content:"";z-index:-1;position:absolute;inset:-52% -59% -69% -75%;background:radial-gradient(ellipse closest-side,#140d08a1,#140d0857 57%,transparent);pointer-events:none}
+.travel{position:relative;width:3.6em;height:3.9em;filter:drop-shadow(0 1px 2px #362317)}
+.travel>svg{position:absolute;width:100%;height:100%;opacity:.8}
+.travel>div{position:absolute;border:1.6px solid var(--warm);width:.96em;height:1.57em;border-radius:.23em;background:#19181c;overflow:hidden}
+.travel>div:nth-child(3){right:0}
+.travel>div:nth-child(4){bottom:0}
+.travel>div:nth-child(5){right:0;bottom:0}
+.travel>div i{display:block;position:absolute;inset:0;background:#ffbc46;transform-origin:center bottom;transform:scaleY(.5)}
+.travel>div.off i{background:#ff4b22}
+.travel>div.off{border-color:#ff7044}
+.tilt{border-left:1px solid #fffc;padding-left:1.08em;display:grid;gap:.31em;font-size:1.12em}
+.tilt div{display:flex;align-items:center;gap:.69em}
+.tilt i{filter:drop-shadow(0 2px 2px #32200e)}
+.tilt b{font:800 1.19em/1 Gauge;min-width:1.58em;text-align:right}
+.tilt span{font-size:.66em;font-weight:760}
+.tilt .risk{color:#ffb740}
+#speedHud{right:calc(var(--edge)*1.67);width:12.1em}
+#speedHud:before{inset:-28% -53% -55% -58%}
+.speedMain{display:flex;align-items:flex-end;gap:.52em;margin-bottom:.64em}
+.speedMain #gear,.speedBottom button{font:italic 900 1.45em Race;display:block;line-height:1;padding:.22em .38em;transform:skew(-5deg);min-width:1.84em;text-align:center;background:var(--warm);color:var(--dark);text-shadow:none}
+.speedMain #speed{flex:1;font:italic 900 5.29em/.74 Race;text-align:right;letter-spacing:-.025em}
+.speedMain span:last-child{font-size:.89em;font-weight:780}
+.tach{height:.58em;background:#fff5;transform:skew(-27deg);mask-image:repeating-linear-gradient(90deg,#000 0 5.6%,transparent 5.6% 6.66%)}
+#rpm{height:100%;background:linear-gradient(90deg,#fff4dc 0 73%,#ffac34 73% 87%,#ff4f26 87%);clip-path:inset(0 87% 0 0)}
+.speedBottom{display:flex;align-items:center;gap:.72em;padding-top:.57em}
+.speedBottom button{background:#ffc04c;font-size:1.22em;pointer-events:auto}
+.speedBottom span{font-size:.84em;font-weight:770}
+.speedBottom .distance{margin-left:auto}
+.distance b{font:800 1.34em Gauge;letter-spacing:.04em}
+#driving.cabin #telemetry,#driving.cabin #speedHud{display:none}
+#tutor{transition:opacity .34s;position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#1e1c1ded;padding:1em 1.25em;display:flex;white-space:nowrap;font-size:.86em;align-items:center;gap:1.12em;border-radius:4px}
+#tutor span{display:flex;align-items:center;gap:.27em}
+#tutor kbd{border:0;background:var(--warm);color:var(--dark);box-shadow:0 2px #ad9a80;padding:.2em .39em}
+#driving.cabin #tutor{display:none}
+@media(min-aspect-ratio:5/4){
+  #driving.cabin .drive-tools{right:50%;transform:translateX(50%);top:max(1.4%,env(safe-area-inset-top))}
+}
+#driveTouch{display:none}
+dialog{z-index:20;border:1px solid #ffffff42;background:linear-gradient(149deg,#343234,#1e2022 47%,#171819);color:var(--warm);padding:clamp(22px,4vmin,56px);box-shadow:0 13px 60px #21170f80,inset 0 4px var(--tangerine);width:min(93vw,53vmin + 145px);max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border-radius:6px;font-size:clamp(13px,1.87vmin,23px)}
+dialog::backdrop{background:#1613107d;backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .2s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.close{position:absolute;top:1.7em;right:1.97em}
+#dialogKicker{font:italic 900 1.03em Race;letter-spacing:.15em;color:var(--gold)}
+dialog h2{font-size:2.1em;letter-spacing:-.043em;font-weight:940;margin:.11em 0 .78em}
+dialog button{touch-action:manipulation}
+dialog .row{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.88em 0;border-top:1px solid #ffffff22}
+.row strong{font-size:.97em}
+.row label{font-weight:650}
+.row select{border:1px solid #ffffff30;padding:.38em;background:#141519;border-radius:4px}
+.row input[type=range]{accent-color:var(--gold);width:45%;touch-action:pan-x}
+.row input[type=checkbox]{accent-color:var(--gold);height:1.15em;width:1.15em}
+.row kbd{box-shadow:none;font-size:.85em;margin-left:.24em;font-weight:600}
+.menu-list{display:grid;gap:.48em}
+.menu-list button{display:flex;gap:.8em;align-items:center;padding:.92em 1.1em;border:1px solid #fff2;background:#ffffff0a;border-radius:3px;font-weight:770;text-align:left;white-space:normal}
+.menu-list button:hover,.menu-list button.chosen{background:var(--warm);color:var(--black)}
+.menu-list .go-btn{background:var(--gold);color:var(--dark);font-weight:900}
+.menu-list .rating{margin-left:auto;font-size:1.17em}
+.menu-list small{display:block;font-weight:570;margin-top:.29em;opacity:.88;line-height:1.5}
+.menu-list b{font-weight:890}
+.menu-list button>svg{width:1.15em;height:1.15em;flex-shrink:0}
+#dialogBody p,.help{font-size:.872em;line-height:1.54;color:#e6dcca;word-break:keep-all}
+#dialogBody p{border-top:1px solid #fff2;margin-top:.45em;padding-top:1em}
+#dialogBody .help{margin-bottom:1em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#fff2;border:1px solid #fff2;margin-bottom:1.2em}
+.stats span{display:flex;flex-direction:column;gap:.34em;align-items:center;background:#181b1e;padding:.95em 0;color:#d6cbbc;font-size:.84em}
+.stats b{color:var(--warm);font:italic 900 1.75em Race}
+@media (max-aspect-ratio:1/1){
+  :root{--ui:1.22vw}
+  .garage-left{left:4.1%;width:31vw;gap:6vmin}
+}
+@media (max-aspect-ratio:89/100){
+  .garage-left{top:0;left:0;width:100%;height:100%;transform:none;gap:0}
+  .garage-left>.mark{margin:0;position:absolute;left:5%;top:max(2%,env(safe-area-inset-top));width:min(52vw,30vh)}
+  #setup{position:absolute;left:7%;right:7%;bottom:max(4%,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:2.17vh 5.8vw}
+  #setup:before{inset:-24% -15% -45%;background:linear-gradient(0,#1d100ed9,transparent)}
+  .caption{font-size:clamp(12px,3.3vw,24px);gap:.32em}
+  .caption b{font-size:.83em}
+  .paint,.location{min-height:clamp(42px,6.3vh,83px);height:auto}
+  .paint{box-shadow:none}
+  .paint[aria-pressed=true]{box-shadow:0 0 0 1px #1b1818,0 0 0 3px #fff3d7,0 0 0 4px #211a18}
+  .paint .finish{height:3vh;min-height:21px}
+  .paint .finish i{font-size:2.2vw}
+  .paint strong{font-size:clamp(12px,3.1vw,24px)}
+  .rally .finish span:nth-child(1):after{font-size:4.8vw}
+  .location svg{min-width:3.68vw;min-height:3.68vw}
+  #location{flex-direction:column;gap:.31em;font-size:clamp(12px,3.77vw,28px)}
+  .primary{grid-column:1/3;height:6.97vh;min-height:46px;font-size:clamp(22px,5.87vw,38px)}
+  .primary kbd,.orbit-hint,.photoHelp{display:none}
+  .view-car{bottom:27%;right:6%;padding:.62em .88em;font-size:clamp(11px,2.84vw,18px)}
+  .home-tools{font-size:clamp(12px,3.28vw,22px)}
+  .home-tools [data-action=audio].awaiting{width:2.35em;padding:0}
+  .home-tools [data-action=audio].awaiting:after{display:none}
+  #nav{font-size:.81em;left:4%;top:3%}
+  #telemetry{font-size:.75em;left:4%;bottom:3%}
+  #speedHud{font-size:.85em}
+  #tutor{display:none}
+  .toolbox{right:5%}
+}
+@media (max-height:650px) and (min-aspect-ratio:1/1){
+  .garage-left{gap:4vh}
+  .garage-left>.mark{width:120%}
+  .caption{font-size:clamp(10px,2.37vh,16px);margin-bottom:.47em}
+  .paint{height:9vh;min-height:30px}
+  .paint[aria-pressed=true]{box-shadow:0 0 0 1px #1b1818,0 0 0 3px #fff3d7,0 0 0 4px #211a18}
+  .paint strong{font-size:clamp(10px,3.3vh,16px)}
+  .location{height:7.3vh;min-height:28px}
+  #location{font-size:clamp(11px,3vh,18px)}
+  .primary{height:9.4vh;min-height:32px;font-size:clamp(15px,4vh,22px)}
+  .view-car,.orbit-hint,.toolbox{font-size:12px}
+  #tutor{font-size:.74em}
+  .tools{font-size:14px}
+}
+@media (pointer:coarse){
+  .primary kbd,#tutor,.orbit-hint,.photoHelp{display:none}
+}
+body.touch .primary kbd,body.touch #tutor,body.touch .orbit-hint,body.touch .photoHelp{display:none}
+body.touch #driveTouch{display:block}
+body.touch #speedHud,body.touch #driving.cabin #speedHud{display:block;bottom:max(3.1%,env(safe-area-inset-bottom));right:50%;transform:translateX(50%);font-size:clamp(9px,1.73vmin,17px)}
+body.touch #telemetry{display:none}
+body.touch .speedBottom button{min-width:3.1em;min-height:2.04em;position:relative}
+body.touch .speedBottom button:before{content:'';position:absolute;inset:-.8em -.51em}
+.touch-steer,.touch-pedal{display:flex;position:absolute;gap:1.6vmin;bottom:max(4.8%,env(safe-area-inset-bottom));align-items:flex-end;font-size:clamp(13px,3vmin,28px)}
+.touch-steer{left:max(env(safe-area-inset-left),4%)}
+.touch-pedal{right:max(env(safe-area-inset-right),4%)}
+#driveTouch button{background:#19191bbf;border:1.5px solid #ffffffb5;border-radius:.62em;width:4.17em;height:4.31em;display:grid;place-items:center;font-weight:890}
+#driveTouch button svg{width:2em;height:2em}
+#driveTouch button.down{background:#ffb639;color:var(--black);transform:translateY(3px)}
+#driveTouch .hand{height:3.1em;width:3.1em;border-radius:50%;margin-bottom:1em}
+#driveTouch .gas{height:6.2em;background:#e56717e6}
+@media(max-aspect-ratio:1/1){
+  .touch-steer,.touch-pedal{bottom:15%}
+  #driveTouch .hand{position:absolute;right:0;bottom:6.2em}
+}
+@media(max-width:540px){
+  .toolbox{justify-content:center;right:1.5%;left:1.5%;gap:2.1vw}
+  .toolbox>.action{padding:.94em .85em;gap:.38em;font-size:clamp(11px,3.3vw,17px)}
+}
+
+#nav{position:absolute;top:max(var(--edge),env(safe-area-inset-top));left:max(var(--edge),env(safe-area-inset-left));display:flex;align-items:center;gap:.5em;text-align:left;filter:drop-shadow(0 .13em .21em #24140780);font-size:clamp(12px,1.75vmin,26px)}
+#radar{width:10.35em;height:10.35em;flex:none}
+.location-hud{display:grid;grid-template-columns:auto;gap:.43em;background:linear-gradient(105deg,#171719f0,#1a191ada 72%,#1a191abc);border-left:.25em solid var(--tangerine);border-radius:.19em;padding:.78em .94em .74em;min-width:11.3em}
+.nav-place{display:flex;align-items:baseline;gap:.71em;justify-content:space-between}
+.nav-place b{font-size:1.13em;letter-spacing:-.03em;font-weight:880}
+.nav-place small{font:800 .87em Gauge;letter-spacing:.029em;opacity:.84}
+.nav-count{font-size:.91em;display:flex;gap:.49em;align-items:center}
+.nav-count i{color:var(--gold)}
+.nav-count strong{margin-left:auto;font:800 1.2em Gauge;letter-spacing:.035em}
+.nav-progress{display:flex;gap:.22em;transform:skewX(-16deg)}
+.nav-progress i{flex:1;height:.26em;background:#fff3}
+.nav-progress i.on{background:var(--gold);box-shadow:0 0 .4em #ffab3b78}
+#bearingLine{display:flex;gap:.42em;align-items:center;font-size:.94em;color:#ffbd54;padding-top:.11em}
+#bearingLine i{transition:none}
+#bearingLine b{white-space:pre;font-weight:820}
+#nav.finished .nav-progress i.on{background:#6ce3b7}
+#nav.finished .location-hud{border-color:#6ce3b7}
+#goal{position:absolute;top:0;left:0;display:flex;align-items:center;flex-direction:column;gap:.49em;font:800 clamp(12px,1.73vmin,29px)/1 Gauge;filter:drop-shadow(0 .09em .14em #39230b93);will-change:transform}
+#goal i{width:2em;height:2em;display:grid;place-items:center;background:linear-gradient(135deg,#ffcf48,#ff741f);color:#29201a;transform:rotate(45deg);border:2px solid #231b19;outline:1px solid #fff9d7;border-radius:.21em}
+#goal i svg{width:1.26em;height:1.26em;transform:rotate(-45deg)}
+#goal b{background:#181617ed;padding:.19em .56em .26em;border-radius:.19em;letter-spacing:.02em;font-family:Gauge,K,sans-serif;white-space:pre}
+#goal:after{content:"";width:1.5px;height:1.56em;background:linear-gradient(#fff5de,#ffffff20);margin-top:-.5em}
+#discovery{position:absolute;display:flex;gap:1.03em;top:10.5%;left:50%;align-items:center;transform:translateX(-50%) skewX(-7deg);padding:.97em 2.14em .97em 1.57em;white-space:nowrap;background:linear-gradient(110deg,#161619fa,#211e1df4);border-top:1px solid #fff5;border-bottom:.23em solid #ec652d;box-shadow:0 .3em 1.2em #2b100d5c;border-radius:4px;animation:earned .32s cubic-bezier(.19,.92,.41,1.2)}
+#discovery>div{transform:skewX(7deg)}
+#discovery .award-icon{height:2.87em;width:2.87em;display:grid;place-items:center;background:#57d6a6;color:#152921;transform:rotate(45deg);border-radius:.24em;margin-right:.6em}
+.award-icon svg{width:1.93em;height:1.93em;transform:rotate(-45deg)}
+#discovery small{font:italic 900 1.07em/1 Race;letter-spacing:.096em;color:var(--gold)}
+#discovery strong{display:block;font-size:1.72em;letter-spacing:-.035em;font-weight:895;line-height:1.36}
+#discovery span{font-size:.85em;white-space:pre;color:#ddd1be}
+#discovery.complete{border-color:var(--gold)}
+#discovery.complete .award-icon{background:var(--gold)}
+#nextArea{display:block;font-size:.96em;font-weight:840;color:#ffc356;margin-top:.48em;white-space:pre}
+body[data-state=drive] #notice{top:auto;bottom:18%;max-width:92vw;text-align:center;white-space:normal}
+body.touch[data-state=drive] #notice{bottom:29%}
+@keyframes earned{from{opacity:0;transform:translate(-50%,-1em) scale(.88) skewX(-7deg)}}
+#mapScore{font:800 1.48em Gauge;letter-spacing:.05em;border-left:1px solid #fff5;padding-left:.64em;color:var(--gold)}
+.map-flag{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%) rotate(45deg);width:2.24em;height:2.24em;background:#ffae33;color:#261a15;border-radius:.27em;outline:1px solid #ffedc3;border:.14em solid #251914;box-shadow:.16em .19em .45em #170d0670}
+.map-flag:active{transform:translate(-50%,-50%) rotate(45deg) scale(.93)}
+.map-flag svg{transform:rotate(-45deg);width:1.32em;height:1.32em}
+.map-flag small{position:absolute;transform:translate(1.38em,1.38em) rotate(-45deg);font:800 .9em Gauge;letter-spacing:.055em;padding:.09em .37em;border-radius:.18em;background:#241b18;color:var(--warm)}
+.map-flag.done{background:#6be1b6}
+.map-flag.small{font-size:.61em}
+.map-flag.small small{display:none}
+.map-flag[aria-pressed=true],.map-flag:hover{outline:3px solid #fff8d3;box-shadow:0 0 0 .35em #221613,0 .18em .6em #2b130979}
+.map-back,.map-controls,.map-bar,.map-title{z-index:4}
+.landmark{z-index:3}
+.map-flag:not(.small){z-index:3}
+.map-flag[aria-pressed=true]{z-index:4}
+@media(max-width:870px),(max-height:565px){
+  #nav{font-size:11px;gap:.28em;left:1.8%;top:2.16%}
+  #radar{width:8em;height:8em}
+  .location-hud{min-width:9.88em;font-size:.95em;padding:.52em .71em;gap:.23em}
+  .nav-place small{font-size:.92em}
+  #discovery{font-size:10px;top:18%}
+  #goal{font-size:11px}
+}
+@media(max-width:610px){
+  #nav{font-size:10.5px}
+  #radar{width:7.8em;height:7.8em}
+  #mapScore{font-size:1.06em;padding-left:.42em}
+  #discovery{top:17%;font-size:12px}
+  .nav-place small{display:none}
+}
+@media(max-width:370px){#radar{width:6.8em;height:6.8em}#nav{font-size:9px}#mapScore{display:none}}
+body[data-state=survey] #survey{visibility:visible;opacity:1}
+body[data-state=survey] #scene{cursor:crosshair}
+#survey{font-size:clamp(13px,1.95vmin,27px);box-shadow:inset 0 0 150px #38210e55}
+#survey:after{content:'';position:absolute;inset:1.2vmin;border:1px solid #342c2285}
+.map-title,.map-back,.paper-legend,.map-controls,.map-bar,.north-rose,#mapVehicle,#mapTarget,.landmark{position:absolute}
+.map-title{top:var(--edge);left:var(--edge);padding:.79em 1.2em;background:var(--dark);display:flex;gap:.78em;align-items:center;border-left:.32em solid var(--tangerine);box-shadow:0 .15em 0 #402e2596;transform:skew(-6deg)}
+.map-title h2{font-size:1.6em;font-weight:890;line-height:1.23}
+.map-title small{font:italic 900 .92em Race;color:var(--gold);letter-spacing:.14em}
+.map-title i svg{width:2.34em;height:2.34em}
+.map-back{top:var(--edge);right:var(--edge)}
+.north-rose{color:#291e19;left:50%;top:var(--edge);display:grid;place-items:center;transform:translateX(-50%);font:800 1.42em/.97 Gauge;text-shadow:0 1px 0 var(--warm)}
+.north-rose i svg{width:1.61em;height:1.61em}
+.north-rose i svg path{stroke:#ffe5b9;stroke-width:.69}
+.paper-legend{bottom:var(--edge);left:var(--edge);padding:1.04em 1.52em;color:#2b2019;background:#fff1cfdd;border:1px solid #48382d99;box-shadow:.17em .19em 0 #34220b55;display:grid;gap:.3em;min-width:10.32em}
+.paper-legend>b{font-size:1.16em;font-weight:840;margin-bottom:.14em;border-bottom:1px solid #2b201967;padding-bottom:.39em}
+.paper-legend span{font-size:.82em;display:flex;justify-content:space-between;gap:.93em}
+#mapScale{margin:.38em auto 0;border-bottom:.2em solid;border-left:.12em solid;border-right:.12em solid;text-align:center;font:800 .88em/1.05 Gauge;letter-spacing:.03em}
+.map-controls{right:var(--edge);bottom:var(--edge);display:flex;gap:.14em;flex-direction:column}
+.map-controls button{display:block;font-size:1.6em;font-weight:750;background:var(--dark);line-height:1;width:1.84em;height:1.7em;border-radius:.1em}
+.map-controls button:disabled{opacity:.44}
+.map-bar{bottom:var(--edge);left:50%;transform:translateX(-50%);padding:.92em 1.42em;background:#1a1716e8;display:flex;align-items:center;gap:1em;font-size:.98em;white-space:nowrap;border-radius:.14em}
+.map-bar button{color:var(--gold);font-size:.87em;border-left:1px solid #fff6;padding:.22em 0 .22em 1em}
+#mapVehicle,#mapTarget{z-index:3;left:50%;top:50%;display:grid;place-items:center;border-radius:50%;width:2.45em;height:2.45em;background:var(--tangerine);border:.14em solid var(--warm);box-shadow:0 .08em .34em #2714017d,0 0 0 1px #803116}
+#mapVehicle svg,#mapTarget svg{height:1.67em;width:1.67em}
+#mapTarget{transform:translate(-50%,-50%);background:var(--dark);color:var(--gold);width:2.12em;height:2.12em;border-color:var(--gold)}
+#mapTarget svg{width:1.32em;height:1.32em}
+.landmark{transform:translate(-50%,-50%);display:grid;grid-template-columns:auto 1fr;gap:0 .63em;align-items:center;text-align:left;background:var(--dark);color:var(--warm);padding:.59em .94em;border-radius:.18em;font-weight:790;box-shadow:0 .13em .42em #24130750;border:1px solid #fff3}
+.landmark small{font:800 .96em Gauge;letter-spacing:.04em;opacity:.78}
+.landmark svg{grid-row:span 2;color:var(--gold);width:1.6em;height:1.6em}
+.landmark.beyond{background:#3a291ef2;border-style:dashed;border-color:#fff9}
+.landmark[aria-pressed=true],.landmark:hover,.map-controls button:hover:not(:disabled){background:var(--gold);color:var(--dark)}
+.landmark[aria-pressed=true] svg,.landmark:hover svg{color:var(--dark)}
+@media(max-width:720px),(max-height:520px){
+  .map-title{padding:.44em .73em}
+  .map-title i{display:none}
+  .map-title h2{font-size:1.26em}
+  .map-title small{font-size:.72em}
+  .map-back{font-size:.91em}
+  .north-rose{font-size:1em}
+  .landmark{padding:.6em .84em;font-size:.9em;grid-template-columns:1fr}
+  .landmark svg,.paper-legend>b,.paper-legend span{display:none}
+  .paper-legend{min-width:0;padding:.59em;bottom:calc(var(--edge) + 4.29em)}
+  .map-bar{font-size:.87em}
+  .map-controls{flex-direction:row;bottom:calc(var(--edge) + 4.29em)}
+  #mapScale{margin:0}
+}
+@media(max-height:520px){
+  .paper-legend,.map-controls{bottom:var(--edge)}
+  #survey .map-bar{font-size:.81em}
+}
+
+#raceMap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#raceMapCard{position:absolute;left:var(--edge);top:calc(var(--edge) + 88px);z-index:4;width:min(310px,calc(100vw - 44px));padding:14px 17px;background:#1a1b20ee;border-left:3px solid #ffb837;box-shadow:0 5px 20px #281b2240;border-radius:3px;font-family:Gauge,system-ui,sans-serif;pointer-events:none}
+#raceMapCard small{font-size:10px;letter-spacing:.08em;color:#e5bd71;display:block}
+#raceMapCard>b{display:block;font-size:24px;color:#fff2d4;margin:6px 0 12px}
+#raceMapCard>div{display:flex;justify-content:space-between;color:#ffc44b;font-size:18px;gap:12px}
+#raceMapCard p{font-size:12px;letter-spacing:.03em;line-height:1.5;margin:9px 0 0;color:#f1ddba}
+.race-map-active .map-bar{max-width:calc(100% - 50px);white-space:normal;text-align:center;justify-content:center}
+.race-map-active .north-rose{left:auto;right:calc(var(--edge) + 95px)}
+body.ani-racing #bearingLine b{white-space:normal;max-width:18em}
+@media(max-width:610px){#raceMapCard{top:calc(var(--edge) + 66px);width:222px;padding:10px 12px}#raceMapCard>b{font-size:19px;margin:4px 0 8px}#raceMapCard small{font-size:8px}#raceMapCard p{font-size:10px}#raceMapCard>div{font-size:16px}.race-map-active .north-rose{display:none}}
+@media(max-height:520px){#raceMapCard{top:calc(var(--edge) + 65px);width:230px;padding:9px 12px}#raceMapCard p:last-child{display:none}#raceMapCard>b{font-size:18px;margin:3px 0 6px}}
+
+#raceAlert{position:absolute;z-index:7;left:50%;top:35%;transform:translateX(-50%) skew(-5deg);padding:12px 18px;background:#a72322ed;border:1px solid #ffca8b;border-bottom:3px solid #ffc049;color:#fff0d0;font:800 clamp(12px,2vw,23px) Gauge;max-width:90vw;text-align:center;pointer-events:none}
+
+/* The dedicated race map replaces, rather than overlaps, the driving HUD. */
+body[data-state=survey] #ani-root{display:none!important}
+#raceMapCard{top:auto;left:auto;right:var(--edge);bottom:calc(var(--edge) + 78px)}
+.race-map-active .map-controls{top:calc(var(--edge) + 80px);bottom:auto;flex-direction:column}
+@media(max-width:610px){#raceMapCard{top:auto;left:auto;right:var(--edge);bottom:calc(var(--edge) + 88px);width:238px}.race-map-active .map-controls{top:calc(var(--edge) + 67px)}}
+@media(max-height:520px){#raceMapCard{bottom:calc(var(--edge) + 48px);width:235px}.race-map-active .map-controls{top:calc(var(--edge) + 72px)}}
+</style>
+</head>
+<body data-state="loading">
+<canvas id="scene" aria-label="3D off-road desert"></canvas>
+<div id="shade"></div>
+<div id="loader">
+  <div class="loading-logo"><div class="mark"></div>
+    <div class="loadrail"><i id="loaded"></i></div>
+    <div class="loadline"><span id="loadinfo">Loading the desert</span><b id="percent">0%</b></div>
+    <button id="retry" hidden>RETRY</button>
+  </div>
+</div>
+
+<div id="home" class="layer">
+  <div class="home-tools tools">
+    <button data-icon="volume" data-action="audio" aria-label="Mute sound" title="Sound / M"></button>
+    <button data-icon="keyboard" data-action="help" aria-label="Controls" title="Controls"></button>
+    <button data-icon="settings" data-action="options" aria-label="Settings" title="Settings"></button>
+    <button data-icon="expand" data-action="fullscreen" aria-label="Fullscreen" title="Fullscreen / F"></button>
+  </div>
+  <div class="garage-left">
+    <h1 class="mark" aria-label="ANI Drive · Expedition 4×4"></h1>
+    <div id="setup">
+      <section class="paints">
+        <div class="caption"><i data-icon="paint"></i>PAINT FINISH<span></span><b id="skinNum">01 / 02</b></div>
+        <div id="paintRow">
+          <button class="paint unite" data-skin="0" aria-pressed="true" aria-label="Red Super Hero paint">
+            <div class="finish"><span></span><span></span><i data-icon="check"></i></div>
+            <strong>SUPER HERO</strong>
+          </button>
+          <button class="paint rally" data-skin="1" aria-pressed="false" aria-label="Orange Rally-38 paint">
+            <div class="finish"><span></span><span></span><i data-icon="check"></i></div>
+            <strong>RALLY-38</strong>
+          </button>
+        </div>
+      </section>
+      <section class="locations">
+        <div class="caption"><i data-icon="pin"></i>STARTING REGION<span></span><i data-icon="flag" title="CHECKPOINTS"></i><b id="siteNum" title="Discovered checkpoints">0 / 4</b></div>
+        <div class="location stepper">
+          <button data-action="previous" aria-label="Previous starting region" data-icon="left"></button>
+          <button id="location" data-action="location" aria-label="Choose a starting region">
+            <strong id="siteName">Mesa Valley</strong><em class="rating" aria-label="Difficulty"><i></i><i></i><i></i><i></i></em>
+          </button>
+          <button data-action="next" aria-label="Next starting region" data-icon="right"></button>
+        </div>
+      </section>
+      <button class="primary" id="start" data-action="start">
+        <b>START DRIVING</b><kbd>ENTER</kbd><i data-icon="go"></i>
+      </button>
+    </div>
+  </div>
+  <div class="orbit-hint"><i data-icon="rotate"></i><span>DRAG TO ROTATE</span></div>
+  <button class="view-car action" data-action="photo" title="PHOTO MODE P"><i data-icon="camera"></i>PHOTO MODE</button>
+</div>
+
+<div id="driving" class="layer">
+  <button id="nav" data-action="map" title="Expedition map / Tab" aria-label="Minimap / Open expedition map">
+    <canvas id="radar" width="420" height="420" aria-label="Terrain minimap"></canvas>
+    <span class="location-hud">
+      <span class="nav-place"><b id="region"></b><small><span id="direction"></span> · <span id="altitude"></span></small></span>
+      <span class="nav-count"><i data-icon="flag"></i><span>CHECKPOINTS</span><strong id="regionScore"></strong></span>
+      <span class="nav-progress"><i></i><i></i><i></i><i></i></span>
+      <span id="bearingLine" hidden><i data-icon="north"></i><b></b></span>
+    </span>
+  </button>
+  <div id="goal" hidden><i data-icon="flag"></i><b></b></div>
+  <div id="discovery" role="status" hidden><div class="award-icon" data-icon="check"></div>
+    <div><small></small><strong></strong><span></span><b id="nextArea" hidden></b></div>
+  </div>
+  <div class="tools drive-tools">
+    <button data-icon="camera" data-action="camera" aria-label="Change camera" title="Change camera / C"></button>
+    <button data-icon="reset" data-action="rescue" aria-label="Recover vehicle" title="Recover vehicle / R"></button>
+    <button data-icon="pause" data-action="pause" aria-label="Pause" title="Pause / Esc"></button>
+  </div>
+  <div id="telemetry">
+    <div class="travel" title="Suspension compression for each wheel">
+      <svg viewBox="0 0 58 62"><path d="M10 13H48M29 13V49M10 49H48" fill="none" stroke="currentColor" stroke-width="3"/><path d="M23 9H35L38 13L35 17H23L20 13ZM23 45H35L38 49L35 53H23L20 49Z" fill="currentColor"/></svg>
+      <div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div>
+    </div>
+    <div class="tilt"><div><i data-icon="roll"></i><b id="roll">0°</b><span>ROLL</span></div><div><i data-icon="pitch"></i><b id="pitch">0°</b><span>PITCH</span></div></div>
+  </div>
+  <div id="speedHud">
+    <div class="speedMain"><span id="gear">D1</span><strong id="speed">0</strong><span>km/h</span></div>
+    <div class="tach"><div id="rpm"></div></div>
+    <div class="speedBottom"><button data-action="range" id="range" title="Transfer range / L">4H</button>
+      <span id="surface">SAND</span><span class="distance"><b id="odo">0.00</b> km</span>
+    </div>
+  </div>
+  <div id="tutor">
+    <span><kbd>W</kbd> GAS</span><span><kbd>S</kbd> BRAKE / REVERSE</span>
+    <span><kbd>A</kbd><kbd>D</kbd> STEER</span><span><kbd>L</kbd> LOW RANGE</span><span><kbd>C</kbd> CAMERA</span>
+    <span><kbd>Tab</kbd> MAP</span>
+  </div>
+  <div id="driveTouch">
+    <div class="touch-steer"><button data-hold="left" data-icon="left" aria-label="Steer left"></button><button data-hold="right" data-icon="right" aria-label="Steer right"></button></div>
+    <div class="touch-pedal"><button data-hold="hand" class="hand" aria-label="Handbrake">P</button><button class="stop" data-hold="stop">BRAKE</button><button class="gas" data-hold="gas">GAS</button></div>
+  </div>
+</div>
+
+<div id="survey" class="layer" aria-label="Expedition map">
+  <div class="map-title"><i data-icon="map"></i><div><small>EXPEDITION &nbsp; / &nbsp; 4×4</small><h2>Expedition map</h2></div><div id="mapScore"></div></div>
+  <div class="north-rose"><b>N</b><i data-icon="north"></i></div>
+  <span id="mapVehicle" aria-label="Vehicle position" data-icon="north"></span>
+  <span id="mapTarget" aria-label="Waypoint" data-icon="pin" hidden></span>
+  <button class="action map-back" data-action="back"><i data-icon="close"></i>Back</button>
+  <div class="paper-legend">
+    <b id="surveySite"></b><span>Elevation <strong id="mapHeight"></strong></span>
+    <span>Contour interval <strong id="mapSpacing"></strong></span>
+    <div id="mapScale"></div>
+  </div>
+  <div class="map-controls">
+    <button data-action="near" id="closer" aria-label="Zoom in">+</button>
+    <button data-action="far" id="wider" aria-label="Zoom out">−</button>
+  </div>
+  <div class="map-bar">
+    <span id="mapHint">Select a flag or choose a location</span>
+    <b id="mapInfo" hidden></b>
+    <button id="mapClear" data-action="clear" hidden>Clear waypoint</button>
+  </div>
+</div>
+
+<div id="photoTools" class="layer">
+  <div class="photo-tag"><i data-icon="camera"></i>PHOTO MODE</div>
+  <div class="toolbox">
+    <span class="photoHelp">Drag to orbit / scroll to zoom</span>
+    <button class="action" data-action="photoView" title="Switch interior / exterior / C"><i data-icon="wheel"></i><b id="viewLabel">Interior view</b></button>
+    <button class="action" data-action="capture"><i data-icon="download"></i>Save photo</button>
+    <button class="action" data-action="back"><i data-icon="close"></i>Back</button>
+  </div>
+</div>
+<div id="notice" role="status"></div>
+<button id="overturned" data-action="rescue" class="action" hidden><i data-icon="reset"></i><span id="rescueReason"></span><kbd>R</kbd>Recover vehicle</button>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <button class="close" data-icon="close" data-action="back" aria-label="Close"></button>
+  <span id="dialogKicker">EXPEDITION / 4×4</span>
+  <h2 id="dialogTitle"></h2>
+  <div id="dialogBody"></div>
+</dialog>
+<div class="shutter"></div>
+<script src="main.js?v=28ce8d4fb8bd"></script>
+<script type="text/plain" id="credits">DUST RIDGE • EXPEDITION 4×4
+
+Expedition truck and both paint sets — supplied Expedition-OBJ.zip.
+Stone arch — Tripo Smart Mesh P1.
+Original music — Canyon Light and Low Gear Ascent, generated in Gemini.
+
+# Detailed vehicle models — attribution and modifications
+
+## VELOCE 458 / Ferrari 458 Italia
+- Author: vicent091036.
+- License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+- Original page: https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6 (disabled at retrieval).
+- Source distribution used: https://github.com/mrdoob/three.js/blob/r169/examples/models/gltf/ferrari.glb
+- Official attribution: https://github.com/mrdoob/three.js/blob/r169/examples/webgl_materials_car.html
+- Official license record: https://github.com/mrdoob/three.js/issues/23089 (asset checklist explicitly marks ferrari.glb CC-BY 4.0).
+- Changes: decoded/repacked full geometry, rescaled/reoriented for the expedition rig, animated wheel tags, game-style material palette, omitted yellow badge/center surfaces, generated distant-rival LODs.
+
+## NOMAD XR / Car Concept
+- Author: Eric Chadwick, © Darmstadt Graphics Group GmbH, 2024.
+- Based on a public-domain/CC0 concept-car model by Unity Fan.
+- License: CC BY 4.0. See the supplied `LICENSE.md` from the model distribution.
+- Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+- Description and creator credit: https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/README.md
+- Changes: rescaled/repacked geometry, wheel rig adaptation using rear-wheel geometry for all four animated wheels, per-vertex baking of supplied AO, material palette adaptation, selected double-sided surfaces expanded, plate/emblem surfaces omitted, teal finish, distant-rival LODs.
+- The original model's clearcoat/transmission/iridescence and texture material system is adapted to ANI DRIVE's existing comic shader; it is not a complete glTF PBR renderer.
+
+## DUNE SCOUT
+- Derived from the existing supplied Dust Ridge Expedition mesh, UVs, AO and original texture maps; same underlying full-detail geometry.
+- Changes: shader-based 12% lowering of upper surfaces above 1.6 m, selective paint recoloring, dedicated distant-rival LODs.
+- This is an expedition variant, not an independently authored SUV.
+- Underlying asset rights/notices remain those of the original project. No new license to its underlying work is granted here.
+
+## License text and marks
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Full legal text is supplied as `CC-BY-4.0.txt`.
+Model licenses do not grant trademark rights. Brand/trademark/logotype ownership remains with its respective owner; no affiliation, sponsorship or endorsement is implied.
+
+Runtime uses packed `.bin` files, not Draco or a third-party scene loader. `draco3dgltf` is a build-time dependency only (Apache-2.0; its package license is retained by npm).
+
+
+Attribution 4.0 International
+
+=======================================================================
+
+Creative Commons Corporation ("Creative Commons") is not a law firm and
+does not provide legal services or legal advice. Distribution of
+Creative Commons public licenses does not create a lawyer-client or
+other relationship. Creative Commons makes its licenses and related
+information available on an "as-is" basis. Creative Commons gives no
+warranties regarding its licenses, any material licensed under their
+terms and conditions, or any related information. Creative Commons
+disclaims all liability for damages resulting from their use to the
+fullest extent possible.
+
+Using Creative Commons Public Licenses
+
+Creative Commons public licenses provide a standard set of terms and
+conditions that creators and other rights holders may use to share
+original works of authorship and other material subject to copyright
+and certain other rights specified in the public license below. The
+following considerations are for informational purposes only, are not
+exhaustive, and do not form part of our licenses.
+
+     Considerations for licensors: Our public licenses are
+     intended for use by those authorized to give the public
+     permission to use material in ways otherwise restricted by
+     copyright and certain other rights. Our licenses are
+     irrevocable. Licensors should read and understand the terms
+     and conditions of the license they choose before applying it.
+     Licensors should also secure all rights necessary before
+     applying our licenses so that the public can reuse the
+     material as expected. Licensors should clearly mark any
+     material not subject to the license. This includes other CC-
+     licensed material, or material used under an exception or
+     limitation to copyright. More considerations for licensors:
+	wiki.creativecommons.org/Considerations_for_licensors
+
+     Considerations for the public: By using one of our public
+     licenses, a licensor grants the public permission to use the
+     licensed material under specified terms and conditions. If
+     the licensor's permission is not necessary for any reason--for
+     example, because of any applicable exception or limitation to
+     copyright--then that use is not regulated by the license. Our
+     licenses grant only permissions under copyright and certain
+     other rights that a licensor has authority to grant. Use of
+     the licensed material may still be restricted for other
+     reasons, including because others have copyright or other
+     rights in the material. A licensor may make special requests,
+     such as asking that all changes be marked or described.
+     Although not required by our licenses, you are encouraged to
+     respect those requests where reasonable. More_considerations
+     for the public:
+	wiki.creativecommons.org/Considerations_for_licensees
+
+=======================================================================
+
+Creative Commons Attribution 4.0 International Public License
+
+By exercising the Licensed Rights (defined below), You accept and agree
+to be bound by the terms and conditions of this Creative Commons
+Attribution 4.0 International Public License ("Public License"). To the
+extent this Public License may be interpreted as a contract, You are
+granted the Licensed Rights in consideration of Your acceptance of
+these terms and conditions, and the Licensor grants You such rights in
+consideration of benefits the Licensor receives from making the
+Licensed Material available under these terms and conditions.
+
+
+Section 1 -- Definitions.
+
+  a. Adapted Material means material subject to Copyright and Similar
+     Rights that is derived from or based upon the Licensed Material
+     and in which the Licensed Material is translated, altered,
+     arranged, transformed, or otherwise modified in a manner requiring
+     permission under the Copyright and Similar Rights held by the
+     Licensor. For purposes of this Public License, where the Licensed
+     Material is a musical work, performance, or sound recording,
+     Adapted Material is always produced where the Licensed Material is
+     synched in timed relation with a moving image.
+
+  b. Adapter's License means the license You apply to Your Copyright
+     and Similar Rights in Your contributions to Adapted Material in
+     accordance with the terms and conditions of this Public License.
+
+  c. Copyright and Similar Rights means copyright and/or similar rights
+     closely related to copyright including, without limitation,
+     performance, broadcast, sound recording, and Sui Generis Database
+     Rights, without regard to how the rights are labeled or
+     categorized. For purposes of this Public License, the rights
+     specified in Section 2(b)(1)-(2) are not Copyright and Similar
+     Rights.
+
+  d. Effective Technological Measures means those measures that, in the
+     absence of proper authority, may not be circumvented under laws
+     fulfilling obligations under Article 11 of the WIPO Copyright
+     Treaty adopted on December 20, 1996, and/or similar international
+     agreements.
+
+  e. Exceptions and Limitations means fair use, fair dealing, and/or
+     any other exception or limitation to Copyright and Similar Rights
+     that applies to Your use of the Licensed Material.
+
+  f. Licensed Material means the artistic or literary work, database,
+     or other material to which the Licensor applied this Public
+     License.
+
+  g. Licensed Rights means the rights granted to You subject to the
+     terms and conditions of this Public License, which are limited to
+     all Copyright and Similar Rights that apply to Your use of the
+     Licensed Material and that the Licensor has authority to license.
+
+  h. Licensor means the individual(s) or entity(ies) granting rights
+     under this Public License.
+
+  i. Share means to provide material to the public by any means or
+     process that requires permission under the Licensed Rights, such
+     as reproduction, public display, public performance, distribution,
+     dissemination, communication, or importation, and to make material
+     available to the public including in ways that members of the
+     public may access the material from a place and at a time
+     individually chosen by them.
+
+  j. Sui Generis Database Rights means rights other than copyright
+     resulting from Directive 96/9/EC of the European Parliament and of
+     the Council of 11 March 1996 on the legal protection of databases,
+     as amended and/or succeeded, as well as other essentially
+     equivalent rights anywhere in the world.
+
+  k. You means the individual or entity exercising the Licensed Rights
+     under this Public License. Your has a corresponding meaning.
+
+
+Section 2 -- Scope.
+
+  a. License grant.
+
+       1. Subject to the terms and conditions of this Public License,
+          the Licensor hereby grants You a worldwide, royalty-free,
+          non-sublicensable, non-exclusive, irrevocable license to
+          exercise the Licensed Rights in the Licensed Material to:
+
+            a. reproduce and Share the Licensed Material, in whole or
+               in part; and
+
+            b. produce, reproduce, and Share Adapted Material.
+
+       2. Exceptions and Limitations. For the avoidance of doubt, where
+          Exceptions and Limitations apply to Your use, this Public
+          License does not apply, and You do not need to comply with
+          its terms and conditions.
+
+       3. Term. The term of this Public License is specified in Section
+          6(a).
+
+       4. Media and formats; technical modifications allowed. The
+          Licensor authorizes You to exercise the Licensed Rights in
+          all media and formats whether now known or hereafter created,
+          and to make technical modifications necessary to do so. The
+          Licensor waives and/or agrees not to assert any right or
+          authority to forbid You from making technical modifications
+          necessary to exercise the Licensed Rights, including
+          technical modifications necessary to circumvent Effective
+          Technological Measures. For purposes of this Public License,
+          simply making modifications authorized by this Section 2(a)
+          (4) never produces Adapted Material.
+
+       5. Downstream recipients.
+
+            a. Offer from the Licensor -- Licensed Material. Every
+               recipient of the Licensed Material automatically
+               receives an offer from the Licensor to exercise the
+               Licensed Rights under the terms and conditions of this
+               Public License.
+
+            b. No downstream restrictions. You may not offer or impose
+               any additional or different terms or conditions on, or
+               apply any Effective Technological Measures to, the
+               Licensed Material if doing so restricts exercise of the
+               Licensed Rights by any recipient of the Licensed
+               Material.
+
+       6. No endorsement. Nothing in this Public License constitutes or
+          may be construed as permission to assert or imply that You
+          are, or that Your use of the Licensed Material is, connected
+          with, or sponsored, endorsed, or granted official status by,
+          the Licensor or others designated to receive attribution as
+          provided in Section 3(a)(1)(A)(i).
+
+  b. Other rights.
+
+       1. Moral rights, such as the right of integrity, are not
+          licensed under this Public License, nor are publicity,
+          privacy, and/or other similar personality rights; however, to
+          the extent possible, the Licensor waives and/or agrees not to
+          assert any such rights held by the Licensor to the limited
+          extent necessary to allow You to exercise the Licensed
+          Rights, but not otherwise.
+
+       2. Patent and trademark rights are not licensed under this
+          Public License.
+
+       3. To the extent possible, the Licensor waives any right to
+          collect royalties from You for the exercise of the Licensed
+          Rights, whether directly or through a collecting society
+          under any voluntary or waivable statutory or compulsory
+          licensing scheme. In all other cases the Licensor expressly
+          reserves any right to collect such royalties.
+
+
+Section 3 -- License Conditions.
+
+Your exercise of the Licensed Rights is expressly made subject to the
+following conditions.
+
+  a. Attribution.
+
+       1. If You Share the Licensed Material (including in modified
+          form), You must:
+
+            a. retain the following if it is supplied by the Licensor
+               with the Licensed Material:
+
+                 i. identification of the creator(s) of the Licensed
+                    Material and any others designated to receive
+                    attribution, in any reasonable manner requested by
+                    the Licensor (including by pseudonym if
+                    designated);
+
+                ii. a copyright notice;
+
+               iii. a notice that refers to this Public License;
+
+                iv. a notice that refers to the disclaimer of
+                    warranties;
+
+                 v. a URI or hyperlink to the Licensed Material to the
+                    extent reasonably practicable;
+
+            b. indicate if You modified the Licensed Material and
+               retain an indication of any previous modifications; and
+
+            c. indicate the Licensed Material is licensed under this
+               Public License, and include the text of, or the URI or
+               hyperlink to, this Public License.
+
+       2. You may satisfy the conditions in Section 3(a)(1) in any
+          reasonable manner based on the medium, means, and context in
+          which You Share the Licensed Material. For example, it may be
+          reasonable to satisfy the conditions by providing a URI or
+          hyperlink to a resource that includes the required
+          information.
+
+       3. If requested by the Licensor, You must remove any of the
+          information required by Section 3(a)(1)(A) to the extent
+          reasonably practicable.
+
+       4. If You Share Adapted Material You produce, the Adapter's
+          License You apply must not prevent recipients of the Adapted
+          Material from complying with this Public License.
+
+
+Section 4 -- Sui Generis Database Rights.
+
+Where the Licensed Rights include Sui Generis Database Rights that
+apply to Your use of the Licensed Material:
+
+  a. for the avoidance of doubt, Section 2(a)(1) grants You the right
+     to extract, reuse, reproduce, and Share all or a substantial
+     portion of the contents of the database;
+
+  b. if You include all or a substantial portion of the database
+     contents in a database in which You have Sui Generis Database
+     Rights, then the database in which You have Sui Generis Database
+     Rights (but not its individual contents) is Adapted Material; and
+
+  c. You must comply with the conditions in Section 3(a) if You Share
+     all or a substantial portion of the contents of the database.
+
+For the avoidance of doubt, this Section 4 supplements and does not
+replace Your obligations under this Public License where the Licensed
+Rights include other Copyright and Similar Rights.
+
+
+Section 5 -- Disclaimer of Warranties and Limitation of Liability.
+
+  a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE
+     EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS
+     AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF
+     ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS,
+     IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION,
+     WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR
+     PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,
+     ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT
+     KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT
+     ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU.
+
+  b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE
+     TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,
+     NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,
+     INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,
+     COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR
+     USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN
+     ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR
+     DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR
+     IN PART, THIS LIMITATION MAY NOT APPLY TO YOU.
+
+  c. The disclaimer of warranties and limitation of liability provided
+     above shall be interpreted in a manner that, to the extent
+     possible, most closely approximates an absolute disclaimer and
+     waiver of all liability.
+
+
+Section 6 -- Term and Termination.
+
+  a. This Public License applies for the term of the Copyright and
+     Similar Rights licensed here. However, if You fail to comply with
+     this Public License, then Your rights under this Public License
+     terminate automatically.
+
+  b. Where Your right to use the Licensed Material has terminated under
+     Section 6(a), it reinstates:
+
+       1. automatically as of the date the violation is cured, provided
+          it is cured within 30 days of Your discovery of the
+          violation; or
+
+       2. upon express reinstatement by the Licensor.
+
+     For the avoidance of doubt, this Section 6(b) does not affect any
+     right the Licensor may have to seek remedies for Your violations
+     of this Public License.
+
+  c. For the avoidance of doubt, the Licensor may also offer the
+     Licensed Material under separate terms or conditions or stop
+     distributing the Licensed Material at any time; however, doing so
+     will not terminate this Public License.
+
+  d. Sections 1, 5, 6, 7, and 8 survive termination of this Public
+     License.
+
+
+Section 7 -- Other Terms and Conditions.
+
+  a. The Licensor shall not be bound by any additional or different
+     terms or conditions communicated by You unless expressly agreed.
+
+  b. Any arrangements, understandings, or agreements regarding the
+     Licensed Material not stated herein are separate from and
+     independent of the terms and conditions of this Public License.
+
+
+Section 8 -- Interpretation.
+
+  a. For the avoidance of doubt, this Public License does not, and
+     shall not be interpreted to, reduce, limit, restrict, or impose
+     conditions on any use of the Licensed Material that could lawfully
+     be made without permission under this Public License.
+
+  b. To the extent possible, if any provision of this Public License is
+     deemed unenforceable, it shall be automatically reformed to the
+     minimum extent necessary to make it enforceable. If the provision
+     cannot be reformed, it shall be severed from this Public License
+     without affecting the enforceability of the remaining terms and
+     conditions.
+
+  c. No term or condition of this Public License will be waived and no
+     failure to comply consented to unless expressly agreed to by the
+     Licensor.
+
+  d. Nothing in this Public License constitutes or may be interpreted
+     as a limitation upon, or waiver of, any privileges and immunities
+     that apply to the Licensor or You, including from the legal
+     processes of any jurisdiction or authority.
+
+
+=======================================================================
+
+Creative Commons is not a party to its public
+licenses. Notwithstanding, Creative Commons may elect to apply one of
+its public licenses to material it publishes and in those instances
+will be considered the “Licensor.” The text of the Creative Commons
+public licenses is dedicated to the public domain under the CC0 Public
+Domain Dedication. Except for the limited purpose of indicating that
+material is shared under a Creative Commons public license or as
+otherwise permitted by the Creative Commons policies published at
+creativecommons.org/policies, Creative Commons does not authorize the
+use of the trademark "Creative Commons" or any other trademark or logo
+of Creative Commons without its prior written consent including,
+without limitation, in connection with any unauthorized modifications
+to any of its public licenses or any other arrangements,
+understandings, or agreements concerning use of licensed material. For
+the avoidance of doubt, this paragraph does not form part of the
+public licenses.
+
+Creative Commons may be contacted at creativecommons.org.
+
+
+gl-matrix 3.4.4
+Copyright (c) 2015-2025, Brandon Jones, Colin MacKenzie IV.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+meshoptimizer 0.24.0
+MIT License
+
+Copyright (c) 2016-2025 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Barlow Condensed
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Russo One
+Copyright (c) 2011-2012, Jovanny Lemonad (lemonad@jovanny.ru), with Reserved Font Name "Russo"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Pretendard Variable
+Copyright © 2023 Kil Hyung-jin
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</script>
+</body></html>

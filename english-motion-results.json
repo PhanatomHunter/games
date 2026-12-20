@@ -1,0 +1,143 @@
+{
+  "wheels": {
+    "expedition": {
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        5.789812088012695,
+        2.165566921234131,
+        4.7565789222717285,
+        4.88807487487793
+      ],
+      "matricesChanged": [
+        0.5550460815429688,
+        2.146759033203125,
+        2.102142333984375,
+        2.0168066024780273
+      ],
+      "changedPixels": 31153,
+      "pixelDifference": 2049069,
+      "glError": 0,
+      "triangles": 645214
+    },
+    "scout": {
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        5.789812088012695,
+        2.165566921234131,
+        4.7565789222717285,
+        4.88807487487793
+      ],
+      "matricesChanged": [
+        0.5550460815429688,
+        2.146759033203125,
+        2.102142333984375,
+        2.0168066024780273
+      ],
+      "changedPixels": 31269,
+      "pixelDifference": 2066528,
+      "glError": 0,
+      "triangles": 645214
+    },
+    "veloce": {
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        5.789812088012695,
+        2.165566921234131,
+        4.7565789222717285,
+        4.88807487487793
+      ],
+      "matricesChanged": [
+        0.5550460815429688,
+        2.146759033203125,
+        2.102142333984375,
+        2.0168066024780273
+      ],
+      "changedPixels": 12459,
+      "pixelDifference": 1994085,
+      "glError": 0,
+      "triangles": 358346
+    },
+    "nomad": {
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        5.789812088012695,
+        2.165566921234131,
+        4.7565789222717285,
+        4.88807487487793
+      ],
+      "matricesChanged": [
+        0.5550460815429688,
+        2.146759033203125,
+        2.102142333984375,
+        2.0168066024780273
+      ],
+      "changedPixels": 13048,
+      "pixelDifference": 931001,
+      "glError": 0,
+      "triangles": 341794
+    }
+  },
+  "panels": {
+    "help": "EXPEDITION / 4\u00d74\nControls\nChoose Levels for AI championships, Races for quick events, or Free Roam to explore. The original expedition has 16 orange flags to find in any order. Progress saves in this browser. The minimap faces forward; the expedition map faces north.\nThrottle / forward\nW\u2191\nBrake / hold to reverse\nS\u2193\nSteering\nAD\u2190\u2192\nHandbrake\nSpace\n4H / 4L transfer range\nL\nCamera / look behind\nCV\nRecover to a recent safe position\nR\nExpedition map\nTab\nPhoto mode / toggle HUD\nPH\nFullscreen / sound\nFM\nPause / back\nEsc\n\nDrag to look around and use the mouse wheel to zoom. Below 25 km/h, select 4L for low-range crawling. On slopes, watch body roll and tire contact.\n\nClick the minimap or press Tab to open the expedition map. Select a flag or location for bearing and distance guidance. H toggles the HUD. In photo mode, C switches interior and exterior views.\n\nGamepad: left stick steers, RT accelerates and LT brakes. A is the handbrake, X changes transfer range, Y changes camera and B recovers the vehicle.",
+    "options": "EXPEDITION / 4\u00d74\nSettings\nGraphics quality\nPerformance\nHigh\nUltra\nAutomatic quality adjustment\nAutomatic mode can adjust quality after sustained slow frames. Select a quality level manually to keep it fixed.\nSound\nMaster volume\nMusic volume\nTerrain camera motion\nDriving guidance\nTouch controls\n\nHome / Canyon Light\u3000 /\u3000Driving / Low Gear Ascent"
+  },
+  "race": {
+    "navigation": true,
+    "cars": [
+      {
+        "moved": 34.439470701918296,
+        "speed": 7.175570944134394,
+        "spin": 2.3300510311413354,
+        "drawSpin": 1.721951798587573,
+        "mode": "RACING"
+      },
+      {
+        "moved": 82.84663003027183,
+        "speed": 7.189123579021868,
+        "spin": 0.06788525385293487,
+        "drawSpin": -0.5413625070811219,
+        "mode": "RACING"
+      }
+    ],
+    "glError": 0
+  },
+  "mobile": {
+    "garage": {
+      "width": 390,
+      "viewport": 390,
+      "korean": false
+    },
+    "championship": {
+      "width": 390,
+      "viewport": 390,
+      "korean": false
+    },
+    "workshop": {
+      "width": 390,
+      "viewport": 390,
+      "korean": false
+    }
+  },
+  "errors": [],
+  "method": "Software WebGL / Low / 2048 max texture emulation; fixed camera and identical chassis/terrain between wheel-only pixel captures. Wheel angles from 240 actual WASM throttle steps. Synthetic 20-second AI race. Not phone FPS proof."
+}

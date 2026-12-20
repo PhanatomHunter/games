@@ -1,0 +1,714 @@
+
+> ani-drive@1.6.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: career starts with 500 coins, one owned truck and no synthetic progress
+ok 1 - career starts with 500 coins, one owned truck and no synthetic progress
+  ---
+  duration_ms: 1.175089
+  ...
+# Subtest: buy, equip and insufficient funds have consistent accounting
+ok 2 - buy, equip and insufficient funds have consistent accounting
+  ---
+  duration_ms: 0.222738
+  ...
+# Subtest: locked missions cannot be claimed and rewards cannot be claimed twice
+ok 3 - locked missions cannot be claimed and rewards cannot be claimed twice
+  ---
+  duration_ms: 0.116555
+  ...
+# Subtest: garage ownership unlocks its matching career objective
+ok 4 - garage ownership unlocks its matching career objective
+  ---
+  duration_ms: 0.098307
+  ...
+# Subtest: race rewards include a one-time first-finish bonus; best times persist
+ok 5 - race rewards include a one-time first-finish bonus; best times persist
+  ---
+  duration_ms: 0.18459
+  ...
+# Subtest: expired or invalid race finishes award nothing
+ok 6 - expired or invalid race finishes award nothing
+  ---
+  duration_ms: 0.15042
+  ...
+# Subtest: saved data round trips with ownership and completed missions intact
+ok 7 - saved data round trips with ownership and completed missions intact
+  ---
+  duration_ms: 0.267209
+  ...
+# Subtest: malformed saved data cannot equip unowned cars or inject negative balances
+ok 8 - malformed saved data cannot equip unowned cars or inject negative balances
+  ---
+  duration_ms: 0.159694
+  ...
+# Subtest: expansion has four distinct vehicles, eight regions, ten missions and five complete courses
+ok 9 - expansion has four distinct vehicles, eight regions, ten missions and five complete courses
+  ---
+  duration_ms: 0.251181
+  ...
+# Subtest: supercar generates a valid animated-wheel mesh using the original packed vertex format
+ok 10 - supercar generates a valid animated-wheel mesh using the original packed vertex format
+  ---
+  duration_ms: 21.468361
+  ...
+# Subtest: scout generates a valid animated-wheel mesh using the original packed vertex format
+ok 11 - scout generates a valid animated-wheel mesh using the original packed vertex format
+  ---
+  duration_ms: 18.527727
+  ...
+# Subtest: buggy generates a valid animated-wheel mesh using the original packed vertex format
+ok 12 - buggy generates a valid animated-wheel mesh using the original packed vertex format
+  ---
+  duration_ms: 12.010406
+  ...
+# Subtest: 12 sequential levels in 3 chapters, all referring to valid courses
+ok 13 - 12 sequential levels in 3 chapters, all referring to valid courses
+  ---
+  duration_ms: 1.166131
+  ...
+# Subtest: fresh career unlocks only the first championship event
+ok 14 - fresh career unlocks only the first championship event
+  ---
+  duration_ms: 0.763109
+  ...
+# Subtest: top-three finish unlocks next event and awards stars, coins and XP
+ok 15 - top-three finish unlocks next event and awards stars, coins and XP
+  ---
+  duration_ms: 0.230952
+  ...
+# Subtest: locked events and invalid results cannot pay out
+ok 16 - locked events and invalid results cannot pay out
+  ---
+  duration_ms: 0.732096
+  ...
+# Subtest: fourth place earns participation XP but no stars or coins
+ok 17 - fourth place earns participation XP but no stars or coins
+  ---
+  duration_ms: 0.148394
+  ...
+# Subtest: repeat rewards are reduced, star improvements paid once, best results retained
+ok 18 - repeat rewards are reduced, star improvements paid once, best results retained
+  ---
+  duration_ms: 1.179749
+  ...
+# Subtest: full career can unlock all 12 levels and earn 36 stars
+ok 19 - full career can unlock all 12 levels and earn 36 stars
+  ---
+  duration_ms: 0.329708
+  ...
+# Subtest: upgrade stages cost 1x,2x,4x and cap at three
+ok 20 - upgrade stages cost 1x,2x,4x and cap at three
+  ---
+  duration_ms: 0.223201
+  ...
+# Subtest: upgrades reject unowned cars, invalid types and insufficient coins
+ok 21 - upgrades reject unowned cars, invalid types and insufficient coins
+  ---
+  duration_ms: 0.193491
+  ...
+# Subtest: upgrade purchases stay with the selected vehicle record only
+ok 22 - upgrade purchases stay with the selected vehicle record only
+  ---
+  duration_ms: 0.17148
+  ...
+# Subtest: existing v1 career migrates without losing coins, ownership or completed missions
+ok 23 - existing v1 career migrates without losing coins, ownership or completed missions
+  ---
+  duration_ms: 0.368589
+  ...
+# Subtest: new progression survives JSON save and load
+ok 24 - new progression survives JSON save and load
+  ---
+  duration_ms: 0.236272
+  ...
+# Subtest: progression sanitizes malformed and unrecognized records
+ok 25 - progression sanitizes malformed and unrecognized records
+  ---
+  duration_ms: 0.191008
+  ...
+# Subtest: rank progress stays inside its interval
+ok 26 - rank progress stays inside its interval
+  ---
+  duration_ms: 0.240358
+  ...
+# Subtest: reverse and multi-lap championship courses end at their start grid
+ok 27 - reverse and multi-lap championship courses end at their start grid
+  ---
+  duration_ms: 0.351314
+  ...
+# Subtest: AI cars begin behind and apart from the player, with independent state
+ok 28 - AI cars begin behind and apart from the player, with independent state
+  ---
+  duration_ms: 0.977571
+  ...
+# Subtest: AI performs 20 fixed ticks per second across render rates
+ok 29 - AI performs 20 fixed ticks per second across render rates
+  ---
+  duration_ms: 8.975147
+  ...
+# Subtest: AI terrain cache is bounded and reuses samples
+ok 30 - AI terrain cache is bounded and reuses samples
+  ---
+  duration_ms: 4.820166
+  ...
+# Subtest: terrain-following rivals retain finite poses with interpolation
+ok 31 - terrain-following rivals retain finite poses with interpolation
+  ---
+  duration_ms: 23.189219
+  ...
+# Subtest: all championship AI opponents complete actual-terrain routes before event limits
+ok 32 - all championship AI opponents complete actual-terrain routes before event limits
+  ---
+  duration_ms: 377.415913
+  ...
+# Subtest: AI placing respects checkpoint progress and finished opponents
+ok 33 - AI placing respects checkpoint progress and finished opponents
+  ---
+  duration_ms: 0.523075
+  ...
+# Subtest: AI large frame gaps cannot create unbounded catch-up work
+ok 34 - AI large frame gaps cannot create unbounded catch-up work
+  ---
+  duration_ms: 0.463009
+  ...
+# Subtest: WASM workshop export applies and clamps actual physics coefficients
+ok 35 - WASM workshop export applies and clamps actual physics coefficients
+  ---
+  duration_ms: 0.396447
+  ...
+# Subtest: engine upgrades measurably change full-throttle acceleration, not input values
+ok 36 - engine upgrades measurably change full-throttle acceleration, not input values
+  ---
+  duration_ms: 71.663732
+  ...
+# Subtest: fully upgraded original simulation remains finite on all four base regions
+ok 37 - fully upgraded original simulation remains finite on all four base regions
+  ---
+  duration_ms: 202.649486
+  ...
+# Subtest: new sports and concept models are full authored meshes rather than old primitive geometry
+ok 38 - new sports and concept models are full authored meshes rather than old primitive geometry
+  ---
+  duration_ms: 1.070828
+  ...
+# Subtest: full-detail Scout shares every original expedition triangle
+ok 39 - full-detail Scout shares every original expedition triangle
+  ---
+  duration_ms: 0.134715
+  ...
+# Subtest: all packed new vehicle LODs decode into valid indexed geometry and wheel groups
+ok 40 - all packed new vehicle LODs decode into valid indexed geometry and wheel groups
+  ---
+  duration_ms: 87.017323
+  ...
+# Subtest: new distant rival geometry is separate and substantially smaller; full selection is retained
+ok 41 - new distant rival geometry is separate and substantially smaller; full selection is retained
+  ---
+  duration_ms: 0.272097
+  ...
+# Subtest: original truck rendering defaults are preserved while Scout adaptation is explicit
+ok 42 - original truck rendering defaults are preserved while Scout adaptation is explicit
+  ---
+  duration_ms: 0.317815
+  ...
+# Subtest: navigation export returns finite height/slope/clearance tiles
+ok 43 - navigation export returns finite height/slope/clearance tiles
+  ---
+  duration_ms: 20.421815
+  ...
+# Subtest: navigation sampling does not mutate player state or change subsequent original physics
+ok 44 - navigation sampling does not mutate player state or change subsequent original physics
+  ---
+  duration_ms: 110.567513
+  ...
+# Subtest: A* takes a safe route around a wall rather than driving through it
+ok 45 - A* takes a safe route around a wall rather than driving through it
+  ---
+  duration_ms: 13.539292
+  ...
+# Subtest: grid line-of-sight cannot cut diagonally through a blocked corner
+ok 46 - grid line-of-sight cannot cut diagonally through a blocked corner
+  ---
+  duration_ms: 0.400999
+  ...
+# Subtest: navigation rejects steep and unsafe-clearance cells
+ok 47 - navigation rejects steep and unsafe-clearance cells
+  ---
+  duration_ms: 0.474883
+  ...
+# Subtest: course preparation finds connected targets and all segment corridors on all twelve events
+ok 48 - course preparation finds connected targets and all segment corridors on all twelve events
+  ---
+  duration_ms: 1231.535039
+  ...
+# Subtest: all intelligent rivals complete real-terrain championship courses without crossing blocked sampled cells
+ok 49 - all intelligent rivals complete real-terrain championship courses without crossing blocked sampled cells
+  ---
+  duration_ms: 1199.635315
+  ...
+# Subtest: replay preparation reuses cached navigation, rather than resampling physics terrain
+ok 50 - replay preparation reuses cached navigation, rather than resampling physics terrain
+  ---
+  duration_ms: 0.327506
+  ...
+# Subtest: AI reacts to a parked player and eventually passes instead of remaining indefinitely stuck
+ok 51 - AI reacts to a parked player and eventually passes instead of remaining indefinitely stuck
+  ---
+  duration_ms: 10.131662
+  ...
+# Subtest: overtaking behavior is chosen for a slower rival when a side corridor is open
+ok 52 - overtaking behavior is chosen for a slower rival when a side corridor is open
+  ---
+  duration_ms: 8.22832
+  ...
+# Subtest: detected lack of movement triggers reverse/replan recovery, not a teleport to the next gate
+ok 53 - detected lack of movement triggers reverse/replan recovery, not a teleport to the next gate
+  ---
+  duration_ms: 0.914038
+  ...
+# Subtest: recovery fallback follows a slow safe route without skipping checkpoints
+ok 54 - recovery fallback follows a slow safe route without skipping checkpoints
+  ---
+  duration_ms: 0.579605
+  ...
+# Subtest: difficulty persists and changes rival pace, not the navigation safety model
+ok 55 - difficulty persists and changes rival pace, not the navigation safety model
+  ---
+  duration_ms: 0.568575
+  ...
+# Subtest: moving-traffic prediction yields before an imminent crossing, beyond immediate overlap distance
+ok 56 - moving-traffic prediction yields before an imminent crossing, beyond immediate overlap distance
+  ---
+  duration_ms: 1.120475
+  ...
+# Subtest: stationary lobby, four valid launch points and parked stance
+ok 57 - stationary lobby, four valid launch points and parked stance
+  ---
+  duration_ms: 49.308152
+  ...
+# Subtest: throttle loads the rear suspension and turns all four tyres
+ok 58 - throttle loads the rear suspension and turns all four tyres
+  ---
+  duration_ms: 40.096408
+  ...
+# Subtest: front steering uses a larger inner angle and signed yaw
+ok 59 - front steering uses a larger inner angle and signed yaw
+  ---
+  duration_ms: 9.111337
+  ...
+# Subtest: fixed 180 Hz physics gives identical state under different display refresh rates
+ok 60 - fixed 180 Hz physics gives identical state under different display refresh rates
+  ---
+  duration_ms: 278.907502
+  ...
+# Subtest: a single stone moves the wheel without kicking the whole chassis up
+ok 61 - a single stone moves the wheel without kicking the whole chassis up
+  ---
+  duration_ms: 13.27143
+  ...
+# Subtest: 4L traverses the ridge at crawl speed with independent wheel articulation
+ok 62 - 4L traverses the ridge at crawl speed with independent wheel articulation
+  ---
+  duration_ms: 56.534529
+  ...
+# Subtest: reckless 4H can overturn the actual chassis and recovery returns to safe ground
+ok 63 - reckless 4H can overturn the actual chassis and recovery returns to safe ground
+  ---
+  duration_ms: 65.053296
+  ...
+# Subtest: low-range hill hold prevents downhill creep after coming to a stop
+ok 64 - low-range hill hold prevents downhill creep after coming to a stop
+  ---
+  duration_ms: 95.556136
+  ...
+# Subtest: a truck pinned to sandstone gets a recovery prompt that clears after reversing or recovering
+ok 65 - a truck pinned to sandstone gets a recovery prompt that clears after reversing or recovering
+  ---
+  duration_ms: 249.159614
+  ...
+# Subtest: reverse into a tree also offers recovery, but the parking brake does not
+ok 66 - reverse into a tree also offers recovery, but the parking brake does not
+  ---
+  duration_ms: 31.13394
+  ...
+# Subtest: first checkpoint can be found normally from each start
+ok 67 - first checkpoint can be found normally from each start
+  ---
+  duration_ms: 189.014356
+  ...
+# Subtest: all 16 checkpoints are approachable, can be found out of order, and persist across regions
+ok 68 - all 16 checkpoints are approachable, can be found out of order, and persist across regions
+  ---
+  duration_ms: 367.707173
+  ...
+# Subtest: the Smart Mesh arch has a drive-through opening and solid piers
+ok 69 - the Smart Mesh arch has a drive-through opening and solid piers
+  ---
+  duration_ms: 371.91697
+  ...
+# Subtest: all shipped web source text, including labels and error messages, is English-only
+ok 70 - all shipped web source text, including labels and error messages, is English-only
+  ---
+  duration_ms: 3.530915
+  ...
+# Subtest: English help and settings retain controls, accessibility and reset warning
+ok 71 - English help and settings retain controls, accessibility and reset warning
+  ---
+  duration_ms: 0.272021
+  ...
+# Subtest: straight-line preview has no imaginary north-facing corner at the final waypoint
+ok 72 - straight-line preview has no imaginary north-facing corner at the final waypoint
+  ---
+  duration_ms: 0.356444
+  ...
+# Subtest: corner speed preview starts braking before a close right-angle bend
+ok 73 - corner speed preview starts braking before a close right-angle bend
+  ---
+  duration_ms: 0.246731
+  ...
+# Subtest: speed preview is finite for duplicate or already reached waypoints
+ok 74 - speed preview is finite for duplicate or already reached waypoints
+  ---
+  duration_ms: 0.183319
+  ...
+# Subtest: passing checks reject both an occupied lane and traffic entering it
+ok 75 - passing checks reject both an occupied lane and traffic entering it
+  ---
+  duration_ms: 0.19235
+  ...
+# Subtest: relative-velocity sensor sees a crossing but not receding traffic
+ok 76 - relative-velocity sensor sees a crossing but not receding traffic
+  ---
+  duration_ms: 0.255226
+  ...
+# Subtest: parallel rivals with enough side room do not mutually cap each other to walking pace
+ok 77 - parallel rivals with enough side room do not mutually cap each other to walking pace
+  ---
+  duration_ms: 13.721605
+  ...
+# Subtest: a trailing rival cannot force the leading car to brake
+ok 78 - a trailing rival cannot force the leading car to brake
+  ---
+  duration_ms: 1.844214
+  ...
+# Subtest: rival wheel and steering poses interpolate between fixed AI ticks
+ok 79 - rival wheel and steering poses interpolate between fixed AI ticks
+  ---
+  duration_ms: 9.905635
+  ...
+# Subtest: rival rolling phase stays bounded during a long run
+ok 80 - rival rolling phase stays bounded during a long run
+  ---
+  duration_ms: 33.906708
+  ...
+# Subtest: player wheel channels contain accumulated rotation that advances under throttle
+ok 81 - player wheel channels contain accumulated rotation that advances under throttle
+  ---
+  duration_ms: 72.392338
+  ...
+# Subtest: tire material detail uses rotating local coordinates rather than stationary world dust
+ok 82 - tire material detail uses rotating local coordinates rather than stationary world dust
+  ---
+  duration_ms: 0.47791
+  ...
+# Subtest: all twelve courses finish safely at Cruise and Pro pace too
+ok 83 - all twelve courses finish safely at Cruise and Pro pace too
+  ---
+  duration_ms: 3629.561378
+  ...
+# Subtest: all four region completions guide to the next unfinished region in lobby order
+ok 84 - all four region completions guide to the next unfinished region in lobby order
+  ---
+  duration_ms: 44.466798
+  ...
+# Subtest: the destination does not flicker between nearly equidistant flags
+ok 85 - the destination does not flicker between nearly equidistant flags
+  ---
+  duration_ms: 0.258546
+  ...
+# Subtest: UI samples have a soft attack and tail and leave headroom
+ok 86 - UI samples have a soft attack and tail and leave headroom
+  ---
+  duration_ms: 130.101608
+  ...
+# Subtest: discovery and completion cues each sustain a connected stereo phrase
+ok 87 - discovery and completion cues each sustain a connected stereo phrase
+  ---
+  duration_ms: 92.795834
+  ...
+# Subtest: uniform cache stores both active locations and null locations
+ok 88 - uniform cache stores both active locations and null locations
+  ---
+  duration_ms: 1.393165
+  ...
+# Subtest: texture decode remains sequential while the original compact/full sizes are retained
+ok 89 - texture decode remains sequential while the original compact/full sizes are retained
+  ---
+  duration_ms: 0.364048
+  ...
+# Subtest: first visits start on Ultra, including small touch screens
+ok 90 - first visits start on Ultra, including small touch screens
+  ---
+  duration_ms: 1.310525
+  ...
+# Subtest: legacy device defaults migrate without replacing distinct manual choices
+ok 91 - legacy device defaults migrate without replacing distinct manual choices
+  ---
+  duration_ms: 0.223144
+  ...
+# Subtest: stable 45–144 Hz and isolated loading stalls stay on Ultra
+ok 92 - stable 45–144 Hz and isolated loading stalls stay on Ultra
+  ---
+  duration_ms: 2.902789
+  ...
+# Subtest: sustained slow driving triggers a single change after warmup
+ok 93 - sustained slow driving triggers a single change after warmup
+  ---
+  duration_ms: 0.254375
+  ...
+# Subtest: non-driving frames and recovered performance break a slow streak
+ok 94 - non-driving frames and recovered performance break a slow streak
+  ---
+  duration_ms: 0.347112
+  ...
+# Subtest: race map telemetry wraps per-lap gate counts correctly
+ok 95 - race map telemetry wraps per-lap gate counts correctly
+  ---
+  duration_ms: 1.899526
+  ...
+# Subtest: lap counter stays on the last lap at completion rather than inventing lap three
+ok 96 - lap counter stays on the last lap at completion rather than inventing lap three
+  ---
+  duration_ms: 0.260341
+  ...
+# Subtest: solo event without lap metadata still has useful single-lap telemetry
+ok 97 - solo event without lap metadata still has useful single-lap telemetry
+  ---
+  duration_ms: 0.17331
+  ...
+# Subtest: north-up map respects original engine coordinates: east is negative world X
+ok 98 - north-up map respects original engine coordinates: east is negative world X
+  ---
+  duration_ms: 0.171468
+  ...
+# Subtest: car-up projection places a point ahead at the top for every heading
+ok 99 - car-up projection places a point ahead at the top for every heading
+  ---
+  duration_ms: 0.211244
+  ...
+# Subtest: directions show left and right correctly, not mirrored relative to the map
+ok 100 - directions show left and right correctly, not mirrored relative to the map
+  ---
+  duration_ms: 0.260157
+  ...
+# Subtest: wrong-way detection distinguishes moving away from stationary waiting
+ok 101 - wrong-way detection distinguishes moving away from stationary waiting
+  ---
+  duration_ms: 0.207939
+  ...
+# Subtest: map course line uses exact cached collider-aware race corridors
+ok 102 - map course line uses exact cached collider-aware race corridors
+  ---
+  duration_ms: 0.289354
+  ...
+# Subtest: off-route guidance returns to the route rather than pointing through obstacles
+ok 103 - off-route guidance returns to the route rather than pointing through obstacles
+  ---
+  duration_ms: 1.079536
+  ...
+# Subtest: one-point route segments still point toward the checkpoint
+ok 104 - one-point route segments still point toward the checkpoint
+  ---
+  duration_ms: 0.353697
+  ...
+# Subtest: map renderer works for a two-lap and reversed layout without invalid coordinates
+ok 105 - map renderer works for a two-lap and reversed layout without invalid coordinates
+  ---
+  duration_ms: 0.957141
+  ...
+# Subtest: telemetry reports live placing and remaining time from the same race state
+ok 106 - telemetry reports live placing and remaining time from the same race state
+  ---
+  duration_ms: 0.202599
+  ...
+# Subtest: Club and Pro maximum speeds increase without player-position catch-up changes
+ok 107 - Club and Pro maximum speeds increase without player-position catch-up changes
+  ---
+  duration_ms: 23.889408
+  ...
+# Subtest: red Veloce rival is the fastest fixed-pace personality
+ok 108 - red Veloce rival is the fastest fixed-pace personality
+  ---
+  duration_ms: 6.178288
+  ...
+# Subtest: committed overtake persists when leader moves just outside the narrow cone
+ok 109 - committed overtake persists when leader moves just outside the narrow cone
+  ---
+  duration_ms: 4.99733
+  ...
+# Subtest: a committed pass is counted only after the other car is safely behind
+ok 110 - a committed pass is counted only after the other car is safely behind
+  ---
+  duration_ms: 1.288732
+  ...
+# Subtest: Veloce finish deepens red lacquer without mutating authored metadata
+ok 111 - Veloce finish deepens red lacquer without mutating authored metadata
+  ---
+  duration_ms: 0.26368
+  ...
+# Subtest: Veloce carbon and metal use different physical finishes; alternate paint is retained
+ok 112 - Veloce carbon and metal use different physical finishes; alternate paint is retained
+  ---
+  duration_ms: 0.184345
+  ...
+# Subtest: concept car material style is not changed by the red-car refinement
+ok 113 - concept car material style is not changed by the red-car refinement
+  ---
+  duration_ms: 0.101707
+  ...
+# Subtest: backing toward the course is not falsely marked wrong-way
+ok 114 - backing toward the course is not falsely marked wrong-way
+  ---
+  duration_ms: 0.17309
+  ...
+# Subtest: bilinear terrain samples are continuous and exact on a plane
+ok 115 - bilinear terrain samples are continuous and exact on a plane
+  ---
+  duration_ms: 1.103797
+  ...
+# Subtest: continuous terrain sampling retains a bounded cache
+ok 116 - continuous terrain sampling retains a bounded cache
+  ---
+  duration_ms: 1.994303
+  ...
+# Subtest: analytic suspension spring converges without step overshoot
+ok 117 - analytic suspension spring converges without step overshoot
+  ---
+  duration_ms: 0.246649
+  ...
+# Subtest: steering and yaw acceleration are bounded when desired direction flips
+ok 118 - steering and yaw acceleration are bounded when desired direction flips
+  ---
+  duration_ms: 0.323429
+  ...
+# Subtest: ordinary throttle/braking requests ramp acceleration rather than switching instantly
+ok 119 - ordinary throttle/braking requests ramp acceleration rather than switching instantly
+  ---
+  duration_ms: 0.198536
+  ...
+# Subtest: full body pose and four suspension values interpolate at render rate
+ok 120 - full body pose and four suspension values interpolate at render rate
+  ---
+  duration_ms: 0.186533
+  ...
+# Subtest: rivals update visible vertical pose between AI ticks, not just every 50ms
+ok 121 - rivals update visible vertical pose between AI ticks, not just every 50ms
+  ---
+  duration_ms: 13.299145
+  ...
+# Subtest: suspension follows four separate contact heights with bounded articulation
+ok 122 - suspension follows four separate contact heights with bounded articulation
+  ---
+  duration_ms: 28.892799
+  ...
+# Subtest: swept motion refuses to tunnel through a blocked row at high speed
+ok 123 - swept motion refuses to tunnel through a blocked row at high speed
+  ---
+  duration_ms: 0.49945
+  ...
+# Subtest: curved trajectory forecast requests braking before reaching a wall
+ok 124 - curved trajectory forecast requests braking before reaching a wall
+  ---
+  duration_ms: 0.481084
+  ...
+# Subtest: corner anticipation extends the target only through a clear corridor
+ok 125 - corner anticipation extends the target only through a clear corridor
+  ---
+  duration_ms: 0.295295
+  ...
+# Subtest: finished rivals brake to rest instead of losing all speed in a single tick
+ok 126 - finished rivals brake to rest instead of losing all speed in a single tick
+  ---
+  duration_ms: 2.479672
+  ...
+# Subtest: guided recovery uses bounded steering and swept movement without waypoint snapping
+ok 127 - guided recovery uses bounded steering and swept movement without waypoint snapping
+  ---
+  duration_ms: 5.816178
+  ...
+# Subtest: renderer consumes interpolated body and suspension channels
+ok 128 - renderer consumes interpolated body and suspension channels
+  ---
+  duration_ms: 0.369187
+  ...
+# Subtest: motion remains deterministic across 30, 60 and 120Hz render updates
+ok 129 - motion remains deterministic across 30, 60 and 120Hz render updates
+  ---
+  duration_ms: 28.335234
+  ...
+# Subtest: moving-ground suspension avoids a permanent uphill tracking offset
+ok 130 - moving-ground suspension avoids a permanent uphill tracking offset
+  ---
+  duration_ms: 0.345182
+  ...
+# Subtest: all dynamic, cockpit and scenery meshes use valid triangle indices, attributes and bounds
+ok 131 - all dynamic, cockpit and scenery meshes use valid triangle indices, attributes and bounds
+  ---
+  duration_ms: 73.533587
+  ...
+# Subtest: sage has distinct silhouettes, rooted stems and consistent bounds at all three distances
+ok 132 - sage has distinct silhouettes, rooted stems and consistent bounds at all three distances
+  ---
+  duration_ms: 9.841877
+  ...
+# Subtest: each dry blade and seed head connects to a fixed root through shared vertices
+ok 133 - each dry blade and seed head connects to a fixed root through shared vertices
+  ---
+  duration_ms: 0.742525
+  ...
+# Subtest: the hillside retains its bushes, orientations and colour variants when tiles stream
+ok 134 - the hillside retains its bushes, orientations and colour variants when tiles stream
+  ---
+  duration_ms: 34.837543
+  ...
+# Subtest: negative tiles, the stone arch and distant terrain follow the same contact height at every LOD
+ok 135 - negative tiles, the stone arch and distant terrain follow the same contact height at every LOD
+  ---
+  duration_ms: 46.043569
+  ...
+# Subtest: adjacent tiles share seam heights and normals across zero
+ok 136 - adjacent tiles share seam heights and normals across zero
+  ---
+  duration_ms: 47.737077
+  ...
+# Subtest: thermal and flock trajectories move in world space and have independent wing motion
+ok 137 - thermal and flock trajectories move in world space and have independent wing motion
+  ---
+  duration_ms: 0.809654
+  ...
+# Subtest: tyre spray falls back to earth, tread triangles conform to the ground and a new run clears them
+ok 138 - tyre spray falls back to earth, tread triangles conform to the ground and a new run clears them
+  ---
+  duration_ms: 96.927415
+  ...
+# Subtest: airborne tyres never add tracks or new grains on the terrain
+ok 139 - airborne tyres never add tracks or new grains on the terrain
+  ---
+  duration_ms: 55.92221
+  ...
+# Subtest: wind gusts loft independent sand above the terrain at rest and calm intervals settle it
+ok 140 - wind gusts loft independent sand above the terrain at rest and calm intervals settle it
+  ---
+  duration_ms: 44.782095
+  ...
+1..140
+# tests 140
+# suites 0
+# pass 140
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10621.458089

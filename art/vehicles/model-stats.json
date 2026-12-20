@@ -1,0 +1,600 @@
+{
+  "supercar": {
+    "sourceTriangles": 358788,
+    "materials": [
+      {
+        "name": "Leather_red",
+        "color": [
+          0.5219533315878125,
+          0.3415756078820026,
+          0.3415756078820026
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Taillight_Glass",
+        "color": [
+          0.8663929246583386,
+          0,
+          0
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "plastic_gray",
+        "color": [
+          0.5101246300144399,
+          0.5101246300144399,
+          0.5101246300144399
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "metal_gray",
+        "color": [
+          0.7310394684902373,
+          0.7310394684902373,
+          0.7310394684902373
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Projector_Glass",
+        "color": [
+          0.6879879615729123,
+          0.6879879615729123,
+          0.6879879615729123
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Turn_Signal_LED",
+        "color": [
+          0.8831368288113137,
+          0.37225837446209165,
+          0.37225837446209165
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Leather",
+        "color": [
+          0.4308510319678733,
+          0.4308510319678733,
+          0.4452498885634634
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Interior_dark",
+        "color": [
+          0.40547790982156584,
+          0.40547790982156584,
+          0.4001702737691228
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Tires",
+        "color": [
+          0.035,
+          0.038,
+          0.042
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Glass_Gray",
+        "color": [
+          0.7310394684902373,
+          0.7310394684902373,
+          0.7310394684902373
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "metal_chrome",
+        "color": [
+          0.895448974331587,
+          0.895448974331587,
+          0.895448974331587
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Carpet",
+        "color": [
+          0.903545437039038,
+          0.903545437039038,
+          0.903545437039038
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Carbon_Fiber",
+        "color": [
+          0.903545437039038,
+          0.903545437039038,
+          0.903545437039038
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Interior_light",
+        "color": [
+          0.7297400528407231,
+          0.7297400528407231,
+          0.7297400528407231
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Body_Color",
+        "color": [
+          0.7974866201165557,
+          0.16742939487910513,
+          0.1950983399829714
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": true
+      },
+      {
+        "name": "_0098_DodgerBlue",
+        "color": [
+          0.37803926941439436,
+          0.7712443028114577,
+          1
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      },
+      {
+        "name": "Ferrari_Yellow",
+        "color": [
+          0.9874275217507154,
+          0.903545437039038,
+          0
+        ],
+        "rough": 0.800000011920929,
+        "metal": 0.200000002980232,
+        "paint": false
+      }
+    ],
+    "groups": {
+      "0": 18329,
+      "1": 18313,
+      "2": 18349,
+      "3": 18317,
+      "-1": 264058
+    },
+    "lods": {
+      "full": {
+        "vertices": 337366,
+        "triangles": 358346,
+        "packedBytes": 2413074,
+        "decodedBytes": 11047472
+      },
+      "mid": {
+        "vertices": 14761,
+        "triangles": 42838,
+        "packedBytes": 165805,
+        "decodedBytes": 809276
+      },
+      "far": {
+        "vertices": 4539,
+        "triangles": 11602,
+        "packedBytes": 51280,
+        "decodedBytes": 230004
+      }
+    }
+  },
+  "buggy": {
+    "sourceTriangles": 213347,
+    "materials": [
+      {
+        "name": "Mechanical",
+        "color": [
+          0.2588235395401696,
+          0.2588235395401696,
+          0.2588235395401696
+        ],
+        "rough": 0.5,
+        "metal": 0.2,
+        "paint": false
+      },
+      {
+        "name": "Glass",
+        "color": [
+          0.3,
+          0.32,
+          0.34
+        ],
+        "rough": 0,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "",
+        "color": [
+          0.07058823452275026,
+          0.07058823452275026,
+          0.07058823452275026
+        ],
+        "rough": 0.8,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Interior 1",
+        "color": [
+          0.07843137013141063,
+          0.07843137013141063,
+          0.07843137013141063
+        ],
+        "rough": 0.4,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Floormat",
+        "color": [
+          0.047058825820432866,
+          0.047058825820432866,
+          0.047058825820432866
+        ],
+        "rough": 0.5,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Hardware",
+        "color": [
+          0.5529412062841041,
+          0.5529412062841041,
+          0.5529412062841041
+        ],
+        "rough": 0.5,
+        "metal": 0.2,
+        "paint": false
+      },
+      {
+        "name": "Interior 3 Carmine",
+        "color": [
+          0.4980392352382068,
+          0.08996576447849666,
+          0
+        ],
+        "rough": 0.4,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Interior 2",
+        "color": [
+          0.07843137013141063,
+          0.07843137013141063,
+          0.07843137013141063
+        ],
+        "rough": 0.4,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Dashboard",
+        "color": [
+          0.047058825820432866,
+          0.047058825820432866,
+          0.047058825820432866
+        ],
+        "rough": 0.5,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "License",
+        "color": [
+          0.3,
+          0.32,
+          0.34
+        ],
+        "rough": 0.8,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Paint 2 Carmine",
+        "color": [
+          0.2255130581852656,
+          0.2255130581852656,
+          0.2255130581852656
+        ],
+        "rough": 0.3,
+        "metal": 0.2,
+        "paint": false
+      },
+      {
+        "name": "Paint 1 Carmine",
+        "color": [
+          0.06,
+          0.47,
+          0.51
+        ],
+        "rough": 0.25,
+        "metal": 0.2,
+        "paint": true
+      },
+      {
+        "name": "Signallight",
+        "color": [
+          0.047058825820432866,
+          0.047058825820432866,
+          0.047058825820432866
+        ],
+        "rough": 0.5,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Brakelight",
+        "color": [
+          0.047058825820432866,
+          0.047058825820432866,
+          0.047058825820432866
+        ],
+        "rough": 0.5,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Headlight",
+        "color": [
+          0.047058825820432866,
+          0.047058825820432866,
+          0.047058825820432866
+        ],
+        "rough": 0.5,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Mirror",
+        "color": [
+          0.3,
+          0.32,
+          0.34
+        ],
+        "rough": 0,
+        "metal": 0.2,
+        "paint": false
+      },
+      {
+        "name": "Brake",
+        "color": [
+          0.8235294743386951,
+          0,
+          0
+        ],
+        "rough": 0.2,
+        "metal": 0.2,
+        "paint": false
+      },
+      {
+        "name": "Disc",
+        "color": [
+          0.3,
+          0.32,
+          0.34
+        ],
+        "rough": 0.73,
+        "metal": 0.2,
+        "paint": false
+      },
+      {
+        "name": "Tireside",
+        "color": [
+          0.035,
+          0.038,
+          0.042
+        ],
+        "rough": 0.4,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Tiretread",
+        "color": [
+          0.035,
+          0.038,
+          0.042
+        ],
+        "rough": 0.6,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Rim2",
+        "color": [
+          0.3,
+          0.32,
+          0.34
+        ],
+        "rough": 0.049,
+        "metal": 0.2,
+        "paint": false
+      },
+      {
+        "name": "Rim1",
+        "color": [
+          0.04313725406749647,
+          0.04313725406749647,
+          0.04313725406749647
+        ],
+        "rough": 0.4,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Paint 1 Pearl",
+        "color": [
+          0.7297400528407231,
+          0.7297400528407231,
+          0.7297400528407231
+        ],
+        "rough": 0.35,
+        "metal": 0.2,
+        "paint": false
+      },
+      {
+        "name": "Paint 1 Graphite",
+        "color": [
+          0.42217841672115475,
+          0.42217841672115475,
+          0.42217841672115475
+        ],
+        "rough": 0.3,
+        "metal": 0.2,
+        "paint": false
+      },
+      {
+        "name": "Paint 2 Pearl",
+        "color": [
+          0.6593532905028938,
+          0.6593532905028938,
+          0.6593532905028938
+        ],
+        "rough": 0.25,
+        "metal": 0.2,
+        "paint": false
+      },
+      {
+        "name": "Paint 2 Graphite",
+        "color": [
+          0.35111917342151316,
+          0.35111917342151316,
+          0.35111917342151316
+        ],
+        "rough": 0.2,
+        "metal": 0.2,
+        "paint": false
+      },
+      {
+        "name": "Interior 3 Pearl",
+        "color": [
+          0.9908589866422447,
+          0.9908589866422447,
+          0.9908589866422447
+        ],
+        "rough": 0.4,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Interior 3 Graphite",
+        "color": [
+          0.16894327434034292,
+          0.25622572416600603,
+          0.35111917342151316
+        ],
+        "rough": 0.4,
+        "metal": 0,
+        "paint": false
+      },
+      {
+        "name": "Panel Sides",
+        "color": [
+          0.07843137013141063,
+          0.07843137013141063,
+          0.07843137013141063
+        ],
+        "rough": 0.4,
+        "metal": 0,
+        "paint": false
+      }
+    ],
+    "groups": {
+      "0": 11921,
+      "1": 11893,
+      "2": 11921,
+      "3": 11893,
+      "-1": 115007
+    },
+    "lods": {
+      "full": {
+        "vertices": 162635,
+        "triangles": 341794,
+        "packedBytes": 1509971,
+        "decodedBytes": 7354228
+      },
+      "mid": {
+        "vertices": 17612,
+        "triangles": 43614,
+        "packedBytes": 201912,
+        "decodedBytes": 875608
+      },
+      "far": {
+        "vertices": 5175,
+        "triangles": 11887,
+        "packedBytes": 61456,
+        "decodedBytes": 246144
+      }
+    }
+  },
+  "scout": {
+    "sourceTriangles": 645214,
+    "materials": null,
+    "groups": {
+      "originalRig": true
+    },
+    "lods": {
+      "mid": {
+        "vertices": 24558,
+        "triangles": 44474,
+        "packedBytes": 316824,
+        "decodedBytes": 1024848
+      },
+      "far": {
+        "vertices": 7630,
+        "triangles": 11818,
+        "packedBytes": 99971,
+        "decodedBytes": 294416
+      },
+      "full": {
+        "vertices": 1084575,
+        "triangles": 645214,
+        "packedBytes": 11272019,
+        "decodedBytes": 29434068,
+        "sharedOriginal": true
+      }
+    }
+  }
+}

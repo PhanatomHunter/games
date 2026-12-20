@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#221e1b">
+<title>ANI DRIVE — Race Navigation + Competitive AI</title>
+<meta name="description" content="Race AI rivals through twelve championship levels. Upgrade four vehicles, earn stars and explore eight desert destinations.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ANI DRIVE · CHAMPIONSHIP EDITION">
+<meta property="og:description" content="Race AI rivals through twelve championship levels. Upgrade four vehicles, earn stars and explore eight desert destinations.">
+<meta property="og:image" content="https://freeboxwork.github.io/dust-ridge/cover.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="ANI DRIVE and an expedition vehicle in a red sandstone canyon">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5826' d='M0 0H64V64H0z'/%3E%3Cpath fill='%23191b1d' d='M5 53L24 17H35L16 53ZM22 53L43 12H55L34 53ZM40 53L55 25H62L49 53Z'/%3E%3C/svg%3E">
+<!--STYLE-->
+</head>
+<body data-state="loading">
+<canvas id="scene" aria-label="3D off-road desert"></canvas>
+<div id="shade"></div>
+<div id="loader">
+  <div class="loading-logo"><div class="mark"></div>
+    <div class="loadrail"><i id="loaded"></i></div>
+    <div class="loadline"><span id="loadinfo">Loading the desert</span><b id="percent">0%</b></div>
+    <button id="retry" hidden>RETRY</button>
+  </div>
+</div>
+
+<div id="home" class="layer">
+  <div class="home-tools tools">
+    <button data-icon="volume" data-action="audio" aria-label="Mute sound" title="Sound / M"></button>
+    <button data-icon="keyboard" data-action="help" aria-label="Controls" title="Controls"></button>
+    <button data-icon="settings" data-action="options" aria-label="Settings" title="Settings"></button>
+    <button data-icon="expand" data-action="fullscreen" aria-label="Fullscreen" title="Fullscreen / F"></button>
+  </div>
+  <div class="garage-left">
+    <h1 class="mark" aria-label="ANI Drive · Expedition 4×4"></h1>
+    <div id="setup">
+      <section class="paints">
+        <div class="caption"><i data-icon="paint"></i>PAINT FINISH<span></span><b id="skinNum">01 / 02</b></div>
+        <div id="paintRow">
+          <button class="paint unite" data-skin="0" aria-pressed="true" aria-label="Red Super Hero paint">
+            <div class="finish"><span></span><span></span><i data-icon="check"></i></div>
+            <strong>SUPER HERO</strong>
+          </button>
+          <button class="paint rally" data-skin="1" aria-pressed="false" aria-label="Orange Rally-38 paint">
+            <div class="finish"><span></span><span></span><i data-icon="check"></i></div>
+            <strong>RALLY-38</strong>
+          </button>
+        </div>
+      </section>
+      <section class="locations">
+        <div class="caption"><i data-icon="pin"></i>STARTING REGION<span></span><i data-icon="flag" title="CHECKPOINTS"></i><b id="siteNum" title="Discovered checkpoints">0 / 4</b></div>
+        <div class="location stepper">
+          <button data-action="previous" aria-label="Previous starting region" data-icon="left"></button>
+          <button id="location" data-action="location" aria-label="Choose a starting region">
+            <strong id="siteName">Mesa Valley</strong><em class="rating" aria-label="Difficulty"><i></i><i></i><i></i><i></i></em>
+          </button>
+          <button data-action="next" aria-label="Next starting region" data-icon="right"></button>
+        </div>
+      </section>
+      <button class="primary" id="start" data-action="start">
+        <b>START DRIVING</b><kbd>ENTER</kbd><i data-icon="go"></i>
+      </button>
+    </div>
+  </div>
+  <div class="orbit-hint"><i data-icon="rotate"></i><span>DRAG TO ROTATE</span></div>
+  <button class="view-car action" data-action="photo" title="PHOTO MODE P"><i data-icon="camera"></i>PHOTO MODE</button>
+</div>
+
+<div id="driving" class="layer">
+  <button id="nav" data-action="map" title="Expedition map / Tab" aria-label="Minimap / Open expedition map">
+    <canvas id="radar" width="420" height="420" aria-label="Terrain minimap"></canvas>
+    <span class="location-hud">
+      <span class="nav-place"><b id="region"></b><small><span id="direction"></span> · <span id="altitude"></span></small></span>
+      <span class="nav-count"><i data-icon="flag"></i><span>CHECKPOINTS</span><strong id="regionScore"></strong></span>
+      <span class="nav-progress"><i></i><i></i><i></i><i></i></span>
+      <span id="bearingLine" hidden><i data-icon="north"></i><b></b></span>
+    </span>
+  </button>
+  <div id="goal" hidden><i data-icon="flag"></i><b></b></div>
+  <div id="discovery" role="status" hidden><div class="award-icon" data-icon="check"></div>
+    <div><small></small><strong></strong><span></span><b id="nextArea" hidden></b></div>
+  </div>
+  <div class="tools drive-tools">
+    <button data-icon="camera" data-action="camera" aria-label="Change camera" title="Change camera / C"></button>
+    <button data-icon="reset" data-action="rescue" aria-label="Recover vehicle" title="Recover vehicle / R"></button>
+    <button data-icon="pause" data-action="pause" aria-label="Pause" title="Pause / Esc"></button>
+  </div>
+  <div id="telemetry">
+    <div class="travel" title="Suspension compression for each wheel">
+      <svg viewBox="0 0 58 62"><path d="M10 13H48M29 13V49M10 49H48" fill="none" stroke="currentColor" stroke-width="3"/><path d="M23 9H35L38 13L35 17H23L20 13ZM23 45H35L38 49L35 53H23L20 49Z" fill="currentColor"/></svg>
+      <div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div>
+    </div>
+    <div class="tilt"><div><i data-icon="roll"></i><b id="roll">0°</b><span>ROLL</span></div><div><i data-icon="pitch"></i><b id="pitch">0°</b><span>PITCH</span></div></div>
+  </div>
+  <div id="speedHud">
+    <div class="speedMain"><span id="gear">D1</span><strong id="speed">0</strong><span>km/h</span></div>
+    <div class="tach"><div id="rpm"></div></div>
+    <div class="speedBottom"><button data-action="range" id="range" title="Transfer range / L">4H</button>
+      <span id="surface">SAND</span><span class="distance"><b id="odo">0.00</b> km</span>
+    </div>
+  </div>
+  <div id="tutor">
+    <span><kbd>W</kbd> GAS</span><span><kbd>S</kbd> BRAKE / REVERSE</span>
+    <span><kbd>A</kbd><kbd>D</kbd> STEER</span><span><kbd>L</kbd> LOW RANGE</span><span><kbd>C</kbd> CAMERA</span>
+    <span><kbd>Tab</kbd> MAP</span>
+  </div>
+  <div id="driveTouch">
+    <div class="touch-steer"><button data-hold="left" data-icon="left" aria-label="Steer left"></button><button data-hold="right" data-icon="right" aria-label="Steer right"></button></div>
+    <div class="touch-pedal"><button data-hold="hand" class="hand" aria-label="Handbrake">P</button><button class="stop" data-hold="stop">BRAKE</button><button class="gas" data-hold="gas">GAS</button></div>
+  </div>
+</div>
+
+<div id="survey" class="layer" aria-label="Expedition map">
+  <div class="map-title"><i data-icon="map"></i><div><small>EXPEDITION &nbsp; / &nbsp; 4×4</small><h2>Expedition map</h2></div><div id="mapScore"></div></div>
+  <div class="north-rose"><b>N</b><i data-icon="north"></i></div>
+  <span id="mapVehicle" aria-label="Vehicle position" data-icon="north"></span>
+  <span id="mapTarget" aria-label="Waypoint" data-icon="pin" hidden></span>
+  <button class="action map-back" data-action="back"><i data-icon="close"></i>Back</button>
+  <div class="paper-legend">
+    <b id="surveySite"></b><span>Elevation <strong id="mapHeight"></strong></span>
+    <span>Contour interval <strong id="mapSpacing"></strong></span>
+    <div id="mapScale"></div>
+  </div>
+  <div class="map-controls">
+    <button data-action="near" id="closer" aria-label="Zoom in">+</button>
+    <button data-action="far" id="wider" aria-label="Zoom out">−</button>
+  </div>
+  <div class="map-bar">
+    <span id="mapHint">Select a flag or choose a location</span>
+    <b id="mapInfo" hidden></b>
+    <button id="mapClear" data-action="clear" hidden>Clear waypoint</button>
+  </div>
+</div>
+
+<div id="photoTools" class="layer">
+  <div class="photo-tag"><i data-icon="camera"></i>PHOTO MODE</div>
+  <div class="toolbox">
+    <span class="photoHelp">Drag to orbit / scroll to zoom</span>
+    <button class="action" data-action="photoView" title="Switch interior / exterior / C"><i data-icon="wheel"></i><b id="viewLabel">Interior view</b></button>
+    <button class="action" data-action="capture"><i data-icon="download"></i>Save photo</button>
+    <button class="action" data-action="back"><i data-icon="close"></i>Back</button>
+  </div>
+</div>
+<div id="notice" role="status"></div>
+<button id="overturned" data-action="rescue" class="action" hidden><i data-icon="reset"></i><span id="rescueReason"></span><kbd>R</kbd>Recover vehicle</button>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <button class="close" data-icon="close" data-action="back" aria-label="Close"></button>
+  <span id="dialogKicker">EXPEDITION / 4×4</span>
+  <h2 id="dialogTitle"></h2>
+  <div id="dialogBody"></div>
+</dialog>
+<div class="shutter"></div>
+<script src="main.js"></script>
+</body></html>

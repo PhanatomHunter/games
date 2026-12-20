@@ -1,0 +1,15 @@
+// Deterministic motion diagnostic; no GPU, player control or phone FPS claims.
+import {instantiate} from '../tests/core.mjs'
+import {LEVELS,eventSpec} from '../source/web/championship.js'
+import {REGIONS} from '../source/web/career-data.js'
+const {RivalField}=await import(process.env.RIVAL_MODULE||'../source/web/rivals.js')
+import {TerrainNavigator} from '../source/web/navigation.js'
+import {writeFileSync} from 'node:fs'
+const {e}=await instantiate(),nav=new TerrainNavigator((x,z)=>new Float32Array(e.memory.buffer,e.navTile(x,z),768).slice()),events=[],changes={steer:[],pitch:[],roll:[],height:[],yawAcceleration:[],jerk:[]},angle=x=>Math.atan2(Math.sin(x),Math.cos(x))
+for(const l of LEVELS){const spec=eventSpec(l),start=REGIONS[spec.region],n=nav.prepare(spec.points.map(([x,z])=>({x:start.x+x,z:start.z+z})),start),d=new RivalField({start,points:n.targets,navigation:n,ground:(x,z)=>e.ground(x,z),count:spec.rivalCount,pace:spec.pace}),previous=d.cars.map(c=>({...c,rate:0,accel:0}));let blocked=0,emergencyDecelerationTicks=0
+ for(let i=0;i<spec.time*20&&d.cars.some(c=>c.finishTime===null);i++){d.update(.05);for(const c of d.cars){const p=previous[c.id];if(c.finishTime===null&&i>20){if(p.speed-c.speed>1)emergencyDecelerationTicks++;const rate=angle(c.yaw-p.yaw)/.05,accel=(c.speed-p.speed)/.05;changes.steer.push(Math.abs(c.steer-p.steer));changes.pitch.push(Math.abs(c.pitch-p.pitch));changes.roll.push(Math.abs(c.roll-p.roll));changes.height.push(Math.abs(c.y-p.y));changes.yawAcceleration.push(Math.abs(rate-p.rate)/.05);changes.jerk.push(Math.abs(accel-p.accel)/.05);p.rate=rate;p.accel=accel}Object.assign(p,{x:c.x,y:c.y,z:c.z,yaw:c.yaw,pitch:c.pitch,roll:c.roll,speed:c.speed,steer:c.steer});if(!n.grid.passable(c.x,c.z))blocked++}}
+ events.push({level:l.id,limit:spec.time,blockedSamples:blocked,emergencyDecelerationTicks,cars:d.cars.map(c=>({finish:c.finishTime,recoveries:c.recoveries,hardStops:c.hardStops||0}))})
+}
+const summary={};for(const [k,a] of Object.entries(changes)){a.sort((a,b)=>a-b);summary[k]={mean:a.reduce((a,b)=>a+b,0)/a.length,p95:a[Math.floor(a.length*.95)],p99:a[Math.floor(a.length*.99)],max:a.at(-1)}}
+const result={version:process.env.PROFILE_VERSION||JSON.parse((await import('node:fs')).readFileSync('package.json')).version,method:'All 12 real-terrain events, Club, 20Hz normal race simulation. Per-tick absolute pose/control differences; yaw acceleration rad/s², speed jerk m/s³. Start first 1s and finish discontinuities excluded. Not a phone/rendering benchmark.',unfinished:events.flatMap(e=>e.cars).filter(c=>c.finish===null).length,averageFinish:events.flatMap(e=>e.cars).reduce((s,c)=>s+(c.finish??NaN),0)/events.flatMap(e=>e.cars).length,recoveries:events.flatMap(e=>e.cars).reduce((s,c)=>s+c.recoveries,0),emergencyDecelerationTicks:events.reduce((s,e)=>s+e.emergencyDecelerationTicks,0),hardStops:events.flatMap(e=>e.cars).reduce((s,c)=>s+c.hardStops,0),summary,events}
+writeFileSync(process.argv[2]||'smoothness-results.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({...result,events:undefined},null,2))

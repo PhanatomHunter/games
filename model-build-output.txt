@@ -1,0 +1,23 @@
+
+> ani-drive@1.3.0 assets:detailed
+> node tools/pack-detailed.mjs
+
+supercar mid 42838 error 0.0007932247826829553
+supercar far 11602 error 0.0028818852733820677
+supercar {
+  vertices: 337366,
+  triangles: 358346,
+  packedBytes: 2413074,
+  decodedBytes: 11047472
+}
+buggy mid 43614 error 0.0006250800797715783
+buggy far 11887 error 0.0027263991069048643
+buggy {
+  vertices: 162635,
+  triangles: 341794,
+  packedBytes: 1509971,
+  decodedBytes: 7354228
+}
+scout mid 44474 error 0.002929115667939186
+scout far 11818 error 0.009447707794606686
+Detailed cars packed.

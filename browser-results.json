@@ -1,0 +1,5 @@
+{
+  "errors": [],
+  "httpErrors": [],
+  "note": "Desktop smoke, emulated 2048 maximum texture size and original low user preset; render scheduling frozen after first home frame for deterministic UI tests."
+}

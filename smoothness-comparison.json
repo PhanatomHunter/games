@@ -1,0 +1,51 @@
+{
+  "method": "All 12 real-terrain events, Club, 20Hz normal race simulation. Per-tick absolute pose/control differences; yaw acceleration rad/s\u00b2, speed jerk m/s\u00b3. Start first 1s and finish discontinuities excluded. Not a phone/rendering benchmark.",
+  "beforeVersion": "1.4.0",
+  "afterVersion": "1.5.0",
+  "metrics": {
+    "steer": {
+      "baseline": 1.1,
+      "revised": 0.09500000000000003,
+      "changePercent": -91.36363636363636,
+      "statistic": "max"
+    },
+    "pitch": {
+      "baseline": 0.21748930944065586,
+      "revised": 0.024127842024723893,
+      "changePercent": -88.90619401625925,
+      "statistic": "p95"
+    },
+    "roll": {
+      "baseline": 0.3304314030055826,
+      "revised": 0.016155680042075002,
+      "changePercent": -95.11073103369596,
+      "statistic": "p95"
+    },
+    "yawAcceleration": {
+      "baseline": 84.00000000000034,
+      "revised": 14.000000000000234,
+      "changePercent": -83.33333333333313,
+      "statistic": "max"
+    },
+    "jerk": {
+      "baseline": 37.306711256374825,
+      "revised": 8.431739147896089,
+      "changePercent": -77.39886775343858,
+      "statistic": "mean"
+    }
+  },
+  "averageFinishSeconds": {
+    "before": 146.62794117647414,
+    "after": 149.13823529412147
+  },
+  "recoveries": {
+    "before": 0,
+    "after": 5
+  },
+  "largeSpeedDrops": {
+    "definition": "Non-finish ticks after first 1s with speed dropping more than 1 m/s in 50ms; includes emergency/recovery changes.",
+    "before": 27,
+    "after": 26
+  },
+  "notes": "Smoother motion does not mean zero emergency stops. Revised Club run: 34/34 finish, sampled-cell checks at every tick; five reverse/replan recoveries. Historical hardStops baseline is not comparable: only the new integrator instruments that internal counter."
+}

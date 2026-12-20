@@ -1,0 +1,37 @@
+{
+  "drive": {
+    "start": [
+      5.4746992645959835e-06,
+      130
+    ],
+    "end": [
+      4.108219146728516,
+      156.498779296875
+    ],
+    "distance": 26.818516715658298,
+    "speed": 46.45552368164063,
+    "coins": 75,
+    "state": "drive"
+  },
+  "race": {
+    "finished": true,
+    "wins": 1,
+    "earned": 320,
+    "best": 0.6
+  },
+  "frontier": {
+    "x": 2100.05859375,
+    "z": 549.957275390625,
+    "visited": [
+      "mesa",
+      "ember"
+    ],
+    "tiles": 252
+  },
+  "mobile": {
+    "width": 390,
+    "viewport": 390
+  },
+  "errors": [],
+  "method": "Software WebGL with emulated 2048 max texture size and original Low preset. Scheduling frozen after ready; original WASM physics advanced deterministically. Race gates checked by synthetic positions, not a full human-driven traversal."
+}

@@ -1,0 +1,458 @@
+[
+  {
+    "level": "level-1",
+    "cars": [
+      {
+        "time": 125.14999999999503,
+        "recoveries": 1
+      },
+      {
+        "time": 133.54999999999612,
+        "recoveries": 2
+      }
+    ],
+    "start": {
+      "id": "mesa",
+      "name": "MESA VALLEY",
+      "x": 0,
+      "z": 130,
+      "site": 0,
+      "tag": "Sandstone country",
+      "desc": "The original expedition grounds. Wide trails and the western stone arch."
+    },
+    "firstPath": [
+      {
+        "x": -1.5,
+        "z": 130.5
+      },
+      {
+        "x": 40.5,
+        "z": 133.5
+      },
+      {
+        "x": 40.5,
+        "z": 139.5
+      }
+    ]
+  },
+  {
+    "level": "level-2",
+    "cars": [
+      {
+        "time": 125.94999999999499,
+        "recoveries": 0
+      },
+      {
+        "time": 124.0499999999951,
+        "recoveries": 0
+      }
+    ],
+    "start": {
+      "id": "dunes",
+      "name": "GOLDEN DUNES",
+      "x": 912,
+      "z": 510,
+      "site": 1,
+      "tag": "Flowing sand",
+      "desc": "Read the ridgelines and keep your momentum through the soft sand."
+    },
+    "firstPath": [
+      {
+        "x": 910.5,
+        "z": 508.5
+      },
+      {
+        "x": 940.5,
+        "z": 529.5
+      }
+    ]
+  },
+  {
+    "level": "level-3",
+    "cars": [
+      {
+        "time": 99.3499999999965,
+        "recoveries": 0
+      },
+      {
+        "time": 97.39999999999661,
+        "recoveries": 0
+      },
+      {
+        "time": 110.74999999999585,
+        "recoveries": 0
+      }
+    ],
+    "start": {
+      "id": "mesa",
+      "name": "MESA VALLEY",
+      "x": 0,
+      "z": 130,
+      "site": 0,
+      "tag": "Sandstone country",
+      "desc": "The original expedition grounds. Wide trails and the western stone arch."
+    },
+    "firstPath": [
+      {
+        "x": -1.5,
+        "z": 130.5
+      },
+      {
+        "x": -13.5,
+        "z": 178.5
+      },
+      {
+        "x": -19.5,
+        "z": 181.5
+      },
+      {
+        "x": -31.5,
+        "z": 175.5
+      }
+    ]
+  },
+  {
+    "level": "level-4",
+    "cars": [
+      {
+        "time": 109.9999999999959,
+        "recoveries": 0
+      },
+      {
+        "time": 126.19999999999497,
+        "recoveries": 1
+      },
+      {
+        "time": 136.39999999999677,
+        "recoveries": 2
+      }
+    ],
+    "start": {
+      "id": "canyon",
+      "name": "RED CANYON",
+      "x": -870,
+      "z": 465,
+      "site": 2,
+      "tag": "Technical trails",
+      "desc": "Rock shelves, narrow passages and deep canyon shadows."
+    },
+    "firstPath": [
+      {
+        "x": -871.5,
+        "z": 463.5
+      },
+      {
+        "x": -865.5,
+        "z": 487.5
+      },
+      {
+        "x": -853.5,
+        "z": 490.5
+      },
+      {
+        "x": -850.5,
+        "z": 487.5
+      }
+    ]
+  },
+  {
+    "level": "level-5",
+    "cars": [
+      {
+        "time": 177.35000000000608,
+        "recoveries": 0
+      },
+      {
+        "time": 200.8000000000114,
+        "recoveries": 0
+      },
+      {
+        "time": 198.6000000000109,
+        "recoveries": 0
+      }
+    ],
+    "start": {
+      "id": "dunes",
+      "name": "GOLDEN DUNES",
+      "x": 912,
+      "z": 510,
+      "site": 1,
+      "tag": "Flowing sand",
+      "desc": "Read the ridgelines and keep your momentum through the soft sand."
+    },
+    "firstPath": [
+      {
+        "x": 910.5,
+        "z": 508.5
+      },
+      {
+        "x": 940.5,
+        "z": 529.5
+      }
+    ]
+  },
+  {
+    "level": "level-6",
+    "cars": [
+      {
+        "time": 99.04999999999652,
+        "recoveries": 0
+      },
+      {
+        "time": 143.6499999999984,
+        "recoveries": 0
+      },
+      {
+        "time": 149.2499999999997,
+        "recoveries": 2
+      }
+    ],
+    "start": {
+      "id": "canyon",
+      "name": "RED CANYON",
+      "x": -870,
+      "z": 465,
+      "site": 2,
+      "tag": "Technical trails",
+      "desc": "Rock shelves, narrow passages and deep canyon shadows."
+    },
+    "firstPath": [
+      {
+        "x": -871.5,
+        "z": 463.5
+      },
+      {
+        "x": -886.5,
+        "z": 463.5
+      }
+    ]
+  },
+  {
+    "level": "level-7",
+    "cars": [
+      {
+        "time": 126.89999999999493,
+        "recoveries": 0
+      },
+      {
+        "time": 140.74999999999775,
+        "recoveries": 0
+      },
+      {
+        "time": 149.49999999999974,
+        "recoveries": 0
+      }
+    ],
+    "start": {
+      "id": "ember",
+      "name": "EMBER FRONTIER",
+      "x": 2100,
+      "z": 550,
+      "site": 0,
+      "tag": "NEW / East frontier",
+      "desc": "A remote frontier expedition with new rally gates and a survey outpost."
+    },
+    "firstPath": [
+      {
+        "x": 2098.5,
+        "z": 550.5
+      },
+      {
+        "x": 2140.5,
+        "z": 559.5
+      }
+    ]
+  },
+  {
+    "level": "level-8",
+    "cars": [
+      {
+        "time": 188.80000000000868,
+        "recoveries": 2
+      },
+      {
+        "time": 186.90000000000825,
+        "recoveries": 0
+      },
+      {
+        "time": 194.95000000001008,
+        "recoveries": 0
+      }
+    ],
+    "start": {
+      "id": "mesa",
+      "name": "MESA VALLEY",
+      "x": 0,
+      "z": 130,
+      "site": 0,
+      "tag": "Sandstone country",
+      "desc": "The original expedition grounds. Wide trails and the western stone arch."
+    },
+    "firstPath": [
+      {
+        "x": -1.5,
+        "z": 130.5
+      },
+      {
+        "x": 40.5,
+        "z": 133.5
+      },
+      {
+        "x": 40.5,
+        "z": 139.5
+      }
+    ]
+  },
+  {
+    "level": "level-9",
+    "cars": [
+      {
+        "time": 217.35000000001517,
+        "recoveries": 0
+      },
+      {
+        "time": 237.85000000001983,
+        "recoveries": 0
+      },
+      {
+        "time": 253.85000000002347,
+        "recoveries": 0
+      }
+    ],
+    "start": {
+      "id": "ember",
+      "name": "EMBER FRONTIER",
+      "x": 2100,
+      "z": 550,
+      "site": 0,
+      "tag": "NEW / East frontier",
+      "desc": "A remote frontier expedition with new rally gates and a survey outpost."
+    },
+    "firstPath": [
+      {
+        "x": 2098.5,
+        "z": 550.5
+      },
+      {
+        "x": 2140.5,
+        "z": 559.5
+      }
+    ]
+  },
+  {
+    "level": "level-10",
+    "cars": [
+      {
+        "time": 269.9000000000271,
+        "recoveries": 0
+      },
+      {
+        "time": 268.5000000000268,
+        "recoveries": 0
+      },
+      {
+        "time": 299.3000000000338,
+        "recoveries": 0
+      }
+    ],
+    "start": {
+      "id": "outlands",
+      "name": "THE OUTLANDS",
+      "x": 1700,
+      "z": -2200,
+      "site": 0,
+      "tag": "NEW / South frontier",
+      "desc": "A distant staging post for the longest checkpoint time trial."
+    },
+    "firstPath": [
+      {
+        "x": 1699.5,
+        "z": -2200.5
+      },
+      {
+        "x": 1732.5,
+        "z": -2161.5
+      },
+      {
+        "x": 1738.5,
+        "z": -2161.5
+      }
+    ]
+  },
+  {
+    "level": "level-11",
+    "cars": [
+      {
+        "time": 167.00000000000372,
+        "recoveries": 0
+      },
+      {
+        "time": 218.10000000001534,
+        "recoveries": 1
+      },
+      {
+        "time": 225.400000000017,
+        "recoveries": 2
+      }
+    ],
+    "start": {
+      "id": "canyon",
+      "name": "RED CANYON",
+      "x": -870,
+      "z": 465,
+      "site": 2,
+      "tag": "Technical trails",
+      "desc": "Rock shelves, narrow passages and deep canyon shadows."
+    },
+    "firstPath": [
+      {
+        "x": -871.5,
+        "z": 463.5
+      },
+      {
+        "x": -886.5,
+        "z": 463.5
+      }
+    ]
+  },
+  {
+    "level": "level-12",
+    "cars": [
+      {
+        "time": 252.40000000002314,
+        "recoveries": 0
+      },
+      {
+        "time": 250.4500000000227,
+        "recoveries": 0
+      },
+      {
+        "time": 285.0000000000305,
+        "recoveries": 0
+      }
+    ],
+    "start": {
+      "id": "outlands",
+      "name": "THE OUTLANDS",
+      "x": 1700,
+      "z": -2200,
+      "site": 0,
+      "tag": "NEW / South frontier",
+      "desc": "A distant staging post for the longest checkpoint time trial."
+    },
+    "firstPath": [
+      {
+        "x": 1699.5,
+        "z": -2200.5
+      },
+      {
+        "x": 1732.5,
+        "z": -2161.5
+      },
+      {
+        "x": 1738.5,
+        "z": -2161.5
+      }
+    ]
+  }
+]

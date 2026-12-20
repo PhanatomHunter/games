@@ -1,0 +1,73 @@
+{
+  "wrongWayWarning": {
+    "shown": true,
+    "cleared": true
+  },
+  "redCar": {
+    "model": "supercar",
+    "triangles": 358346,
+    "glError": 0
+  },
+  "race": {
+    "laps": 2,
+    "gates": 7,
+    "pace": [
+      {
+        "kind": "buggy",
+        "pace": 12.24,
+        "speed": 2.6605998507601334
+      },
+      {
+        "kind": "supercar",
+        "pace": 12.484800000000002,
+        "speed": 11.907854878747306
+      },
+      {
+        "kind": "scout",
+        "pace": 11.505600000000001,
+        "speed": 8.677873251759184
+      }
+    ],
+    "focus": "RACE GATE 1",
+    "hud": "GATE 1 / 7 \u00b7 \u2191 CONTINUE \u00b7 42 m",
+    "nav": "LAP\n1 / 2"
+  },
+  "fullMap": {
+    "state": "survey",
+    "title": "Race map",
+    "score": "LAP 1/2",
+    "card": "RACE TELEMETRY \u00b7 PAUSED WHILE MAP IS OPEN\nVALLEY DOUBLE\nLAP 1 / 2\nP4 / 4\n5:09\n\nGATE 1 / 7 \u00b7 1 / 14 TOTAL\n\nGOLD = NEXT \u00b7 WHITE = LATER \u00b7 F = FINISH",
+    "info": "\u2191 CONTINUE \u00b7 42 m TO GATE 1",
+    "paintedPixels": 9149,
+    "hiddenFlags": true,
+    "glError": 0
+  },
+  "mobile": {
+    "width": 390,
+    "viewport": 390,
+    "card": {
+      "x": 136,
+      "y": 608,
+      "width": 238,
+      "height": 132,
+      "top": 608,
+      "right": 374,
+      "bottom": 740,
+      "left": 136
+    },
+    "lap": "LAP 2/2"
+  },
+  "reverse": {
+    "reverse": "MESA REMATCH",
+    "lap": "LAP 1/1",
+    "glError": 0
+  },
+  "freeRoamRestored": {
+    "hidden": true,
+    "title": "Expedition map",
+    "label": "Expedition map",
+    "glError": 0
+  },
+  "errors": [],
+  "method": "Software WebGL Low, test-only 2048 texture capability; RAF frozen after load. 20-second synthetic race plus a wrong-way heading/speed fixture, real Tab map interaction/manual map renders. Lap 2 and unlocks set as fixtures. Final file URL when --offline is used; not real-phone FPS proof."
+}

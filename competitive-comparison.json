@@ -1,0 +1,16 @@
+{
+  "method": "Same 12 real-terrain Club courses, 34 rival finishes, updated fixed pace and passing behavior; not same maximum speed as 1.5. No player traffic in this comparison. Every tick checked against passable navigation cells.",
+  "beforeVersion": "1.5.0",
+  "afterVersion": "1.6.0",
+  "beforeAverageFinishSeconds": 149.13823529412147,
+  "afterAverageFinishSeconds": 131.5102941176488,
+  "changePercent": -11.819867079497016,
+  "redlinePersonalityFactor": 1.02,
+  "finished": 34,
+  "total": 34,
+  "blockedCellSamples": 0,
+  "beforeRecoveries": 5,
+  "afterRecoveries": 14,
+  "limits": "Faster race pace raises recovery risk; emergency stops still occur. Lightweight non-contact rivals, not neural-network learning or full native player physics.",
+  "clubDifficultyPaceFactorChangePercent": 20
+}

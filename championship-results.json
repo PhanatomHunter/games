@@ -1,0 +1,148 @@
+{
+  "initial": {
+    "save": {
+      "version": 1,
+      "coins": 1200,
+      "earned": 0,
+      "selected": "scout",
+      "owned": [
+        "expedition",
+        "scout"
+      ],
+      "claimed": [
+        "first-drive"
+      ],
+      "visited": [],
+      "picked": [
+        "0-1"
+      ],
+      "distance": 1842,
+      "pickups": 0,
+      "wins": 0,
+      "topSpeed": 0,
+      "best": {},
+      "xp": 0,
+      "levels": {},
+      "upgrades": {
+        "expedition": {
+          "engine": 0,
+          "tires": 0,
+          "suspension": 0
+        },
+        "scout": {
+          "engine": 0,
+          "tires": 0,
+          "suspension": 0
+        },
+        "veloce": {
+          "engine": 0,
+          "tires": 0,
+          "suspension": 0
+        },
+        "nomad": {
+          "engine": 0,
+          "tires": 0,
+          "suspension": 0
+        }
+      }
+    },
+    "rank": "1",
+    "hub": 3
+  },
+  "levels": {
+    "count": 12,
+    "locked": 11
+  },
+  "tuning": {
+    "coins": 1020,
+    "stage": 1,
+    "torque": 1.0800000429153442
+  },
+  "start": {
+    "rivals": 2,
+    "bytes": 1810982,
+    "points": 7,
+    "positions": [
+      [
+        -5.541131466680292,
+        130.23635157914748
+      ],
+      [
+        -3.650318833500287,
+        125.82445543506083
+      ]
+    ]
+  },
+  "moving": {
+    "cars": [
+      {
+        "x": -4.548798157450164,
+        "z": 130.71674813754404,
+        "speed": 2.1
+      },
+      {
+        "x": -2.618077664157835,
+        "z": 126.21173365319535,
+        "speed": 2.1
+      }
+    ],
+    "stats": {
+      "cars": 2,
+      "ticks": 20,
+      "terrainCache": 13,
+      "terrainSamples": 13,
+      "rateHz": 20
+    },
+    "placing": "FIRST DUST / P1 OF 3 / LAP 1"
+  },
+  "threeRivals": {
+    "rivals": 3,
+    "bytes": 2721361
+  },
+  "pausedAt": 1.0000000000000002,
+  "glerror": 0,
+  "finish": {
+    "result": {
+      "stars": 3,
+      "coins": 330,
+      "xp": 90,
+      "first": true,
+      "improved": 3,
+      "place": 1,
+      "seconds": 1.700000000000002,
+      "level": "level-1",
+      "next": "level-2",
+      "failed": false,
+      "director": true,
+      "name": "FIRST DUST",
+      "board": [
+        {
+          "name": "YOU",
+          "time": 1.700000000000002,
+          "you": true
+        },
+        {
+          "name": "DUST FOX",
+          "time": null,
+          "you": false
+        },
+        {
+          "name": "REDLINE",
+          "time": null,
+          "you": false
+        }
+      ]
+    },
+    "finished": true,
+    "stars": 3,
+    "coins": 330,
+    "tab": "results",
+    "xp": 90
+  },
+  "mobile": {
+    "width": 390,
+    "viewport": 390
+  },
+  "errors": [],
+  "method": "Constrained software WebGL, original Low preset and emulated MAX_TEXTURE_SIZE 2048; RAF frozen after ready. Rival movement simulated with real update calls; finish uses synthetic checkpoint positions, not a human course traversal. Not a phone performance benchmark."
+}
