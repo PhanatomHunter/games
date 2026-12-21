@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "all24CosmeticsOwned": {
+      "paint": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tag": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "noFakeAchievements": true,
+    "modes": {
+      "trial": {
+        "phase": "countdown",
+        "mode": "trial",
+        "course": "ribfield",
+        "round": null,
+        "glError": 0
+      },
+      "endless": {
+        "phase": "countdown",
+        "mode": "endless",
+        "course": "ribfield",
+        "round": null,
+        "glError": 0
+      },
+      "season": {
+        "phase": "countdown",
+        "mode": "season",
+        "course": "ribfield",
+        "round": 3,
+        "glError": 0
+      }
+    },
+    "lastPaintAndGraffitiSurviveReload": true,
+    "completedSeasonStillReplayable": true
+  },
+  "browserErrors": [],
+  "limits": "Software Chromium, original diagnostic hook pauses frames. All 24 cosmetic selections, all 4 choices per mode, actual race start for 3 modes, save reload. Not a full campaign/performance test."
+}

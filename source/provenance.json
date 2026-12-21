@@ -1,0 +1,71 @@
+{
+  "source": "https://www.astrocade.com/games/chromaburn/01M9Y1Z9NQK2FEGM5JZ9BDK5Y3",
+  "shareLink": "https://www.astrocade.com/s/PSUMF3BAdB",
+  "creator": "canadiangamer123",
+  "publicPlayBundle": "https://dstpt0i8yrnxz.cloudfront.net/01M9Y1Z9NQK2FEGM5JZ9BDK5Y3/01M9YMQSTG4RCVJPVDFXQZA45D/1797398456658/context/play.json.gz",
+  "game": {
+    "title": "Chromaburn",
+    "description": "Fly a graffiti-covered racer at 1,000 km/h through canyons, ice, jungle and wrecks. Skim the walls to recharge your boost. Don't hit the mountain.",
+    "thumbnail_url": "https://d16qq0o35va7kz.cloudfront.net/images/Google_117549887446603479892/1797398397249_01M9YMP0A1WZJ6NA6ZXTC9A8NE.jpg",
+    "game_id": "01M9Y1Z9NQK2FEGM5JZ9BDK5Y3"
+  },
+  "assets": [
+    {
+      "id": "cb_start",
+      "file": "assets/cb_start.glb",
+      "url": "https://d16qq0o35va7kz.cloudfront.net/images/Google_117549887446603479892/1797378822634_01M9Y20MFA2HK25T2F894DNRVC.glb",
+      "bytes": 2164588,
+      "sha256": "aaa85ff6f2b7a1444e3160224f2c02441c3fdcadb8c84da0ce8c353821548e67"
+    },
+    {
+      "id": "cb_routes",
+      "file": "assets/cb_routes.glb",
+      "url": "https://d16qq0o35va7kz.cloudfront.net/images/Google_117549887446603479892/1797389806435_01M9YCFTV3EY1ZW7W50RX5PPD0.glb",
+      "bytes": 80664,
+      "sha256": "1e2c1c7b0ff75edf04ee482c0758d8462e1be53ef51798c895ee05a9814c3fac"
+    },
+    {
+      "id": "cb_industry",
+      "file": "assets/cb_industry.glb",
+      "url": "https://d16qq0o35va7kz.cloudfront.net/images/Google_117549887446603479892/1797378824369_01M9Y20P5HSQQ93N2NWKSD6PYQ.glb",
+      "bytes": 439560,
+      "sha256": "36c4c6c93159caa01d5f2f9e95dd5ca336f3fe8a77e8897742d8ac9b6e201b58"
+    },
+    {
+      "id": "cb_ice",
+      "file": "assets/cb_ice.glb",
+      "url": "https://d16qq0o35va7kz.cloudfront.net/images/Google_117549887446603479892/1797378825153_01M9Y20PY1MRJZJDBNQPCZFXYZ.glb",
+      "bytes": 467104,
+      "sha256": "d767a29b8c72a1b84c83f5fe0101e1210d685e6859604f803f4119181e23d0c3"
+    },
+    {
+      "id": "cb_jungle",
+      "file": "assets/cb_jungle.glb",
+      "url": "https://d16qq0o35va7kz.cloudfront.net/images/Google_117549887446603479892/1797378825921_01M9Y20QP11EJ53QXSB1DH73PM.glb",
+      "bytes": 2779148,
+      "sha256": "8751d02843592cc6418eaa776dbd36e4803e74074fc76bc42ef958a428742b95"
+    },
+    {
+      "id": "cb_wrecks",
+      "file": "assets/cb_wrecks.glb",
+      "url": "https://d16qq0o35va7kz.cloudfront.net/images/Google_117549887446603479892/1797389807280_01M9YCFVNGCMP90TEMSS1HT461.glb",
+      "bytes": 543204,
+      "sha256": "5022f3e2f42674cf373b12294f05bebfbc16304134558eeb94c8d372238bdd2a"
+    },
+    {
+      "id": "cb_bay",
+      "file": "assets/cb_bay.glb",
+      "url": "https://d16qq0o35va7kz.cloudfront.net/images/Google_117549887446603479892/1797378828417_01M9Y20T41XWEF4SHE13YEAFH4.glb",
+      "bytes": 1014312,
+      "sha256": "6762b7c0126cf9223ccee988be253fa13a83fc50e0c9e2d47e2c8b3721ef9bae"
+    },
+    {
+      "id": "cb_graffiti",
+      "file": "assets/cb_graffiti.glb",
+      "url": "https://d16qq0o35va7kz.cloudfront.net/images/Google_117549887446603479892/1797378829156_01M9Y20TV4DY7T45YZGP6WS4WV.glb",
+      "bytes": 1547728,
+      "sha256": "ba2d47d68c1108e510112a5957fc4c0797d082d752a692aab6d86ce23469154d"
+    }
+  ],
+  "originalCodeSha256": "14c1fd802fcd19cbf6c178f7d0ee4103f50d556bd18f4bbb704ff798da5dc8f0"
+}

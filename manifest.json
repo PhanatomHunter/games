@@ -1,0 +1,35 @@
+{
+  "originalInlineScriptsPreservedVerbatim": false,
+  "allEightAssetHashesVerified": true,
+  "standaloneBytes": 13753119,
+  "standaloneSha256": "d84bfee99ba13966e9408ac8ee3dfe86d7f01232fc4991b57541b552f8fafa1d",
+  "note": "Offline render checks for all four courses, hangar and course menu; save/reload; 3 seconds synthetic simulation. Not a complete campaign or real-device performance test.",
+  "launcher": {
+    "entryWindows": "START-PLAY.bat",
+    "entryMacLinux": "START-PLAY.command",
+    "requires": "Python 3.8+ (standard library only)",
+    "bind": "127.0.0.1",
+    "defaultPort": 8769,
+    "verification": "launcher-verification.json"
+  },
+  "edition": "All Content Unlocked",
+  "unmodifiedOriginalSourceRetained": true,
+  "localUnlocks": {
+    "modes": [
+      "trial",
+      "season",
+      "endless"
+    ],
+    "courses": 4,
+    "selectableSeasonRounds": 4,
+    "paints": 12,
+    "graffiti": 12,
+    "fakeMedalsOrRecords": false,
+    "patches": "tools/unlock.py"
+  },
+  "verification": [
+    "verification.json",
+    "unlock-verification.json",
+    "launcher-verification.json"
+  ]
+}

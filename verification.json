@@ -1,0 +1,663 @@
+{
+  "mode": "File URL; all HTTP/HTTPS requests blocked; software Chromium WebGL2",
+  "checks": {
+    "normalStartup": "ALL CONTENT UNLOCKED\nTIME TRIAL \u00a0 / \u00a0 RUSH\nSUNSPIRE WASH\n1:20.75\nFLY NOW\nSEASON\nCOURSES\nENDLESS\nHANGAR\n0 / 16\nSOLAR FLARE \u00a0 / \u00a0 FANGS",
+    "savedSetting": true,
+    "restoredSetting": "STEADY VIEW\nON",
+    "assetBytes": {
+      "cb_start": 2164588,
+      "cb_routes": 80664,
+      "cb_industry": 439560,
+      "cb_ice": 467104,
+      "cb_jungle": 2779148,
+      "cb_wrecks": 543204,
+      "cb_bay": 1014312,
+      "cb_graffiti": 1547728
+    },
+    "raceRender": {
+      "phase": "still",
+      "course": "Sunspire Wash",
+      "steps": {
+        "model": 149,
+        "course": 565,
+        "programs": 581,
+        "linked": 581,
+        "art": 1144,
+        "sectors": 1264,
+        "textures": 1524,
+        "firstDraw": 1673,
+        "secondDraw": 5950,
+        "ready": 8360
+      },
+      "glError": 0,
+      "triangles": 414343,
+      "loaded": [
+        [
+          "buttress",
+          "m"
+        ],
+        [
+          "outcrop",
+          "m"
+        ],
+        [
+          "escarpment",
+          "m"
+        ],
+        [
+          "shale",
+          "m"
+        ],
+        [
+          "scree",
+          "m"
+        ],
+        [
+          "boulder",
+          "m"
+        ],
+        [
+          "scrub",
+          "m"
+        ],
+        [
+          "buttress_far",
+          "m"
+        ],
+        [
+          "outcrop_far",
+          "m"
+        ],
+        [
+          "escarpment_far",
+          "m"
+        ],
+        [
+          "shale_far",
+          "m"
+        ],
+        [
+          "boulder_far",
+          "m"
+        ],
+        [
+          "scrub_far",
+          "m"
+        ],
+        [
+          "s_exhaust",
+          "a"
+        ],
+        [
+          "s_combustion",
+          "a"
+        ],
+        [
+          "s_flame",
+          "a"
+        ],
+        [
+          "s_spool",
+          "a"
+        ],
+        [
+          "s_weather",
+          "a"
+        ],
+        [
+          "s_intake",
+          "a"
+        ],
+        [
+          "s_brittle",
+          "a"
+        ],
+        [
+          "s_rush",
+          "a"
+        ],
+        [
+          "s_crush",
+          "a"
+        ],
+        [
+          "s_shatter",
+          "a"
+        ],
+        [
+          "s_spray",
+          "a"
+        ],
+        [
+          "s_clang",
+          "a"
+        ],
+        [
+          "s_glacier",
+          "a"
+        ],
+        [
+          "s_grate",
+          "a"
+        ],
+        [
+          "s_snap",
+          "a"
+        ],
+        [
+          "s_click",
+          "a"
+        ],
+        [
+          "s_pressure",
+          "a"
+        ],
+        [
+          "s_insects",
+          "a"
+        ],
+        [
+          "s_servo",
+          "a"
+        ],
+        [
+          "s_slam",
+          "a"
+        ],
+        [
+          "s_rub",
+          "a"
+        ],
+        [
+          "s_bell",
+          "a"
+        ],
+        [
+          "s_strike",
+          "a"
+        ],
+        [
+          "sky",
+          "t"
+        ],
+        [
+          "s_splash",
+          "a"
+        ],
+        [
+          "cracks",
+          "t"
+        ],
+        [
+          "noise",
+          "t"
+        ],
+        [
+          "dry",
+          "t"
+        ],
+        [
+          "grit",
+          "t"
+        ],
+        [
+          "seam",
+          "t"
+        ],
+        [
+          "rock",
+          "t"
+        ],
+        [
+          "schist",
+          "t"
+        ],
+        [
+          "river",
+          "t"
+        ],
+        [
+          "wetStone",
+          "t"
+        ],
+        [
+          "env",
+          "t"
+        ],
+        [
+          "metal",
+          "t"
+        ],
+        [
+          "fang",
+          "t"
+        ],
+        [
+          "scrubD",
+          "t"
+        ],
+        [
+          "scrubA",
+          "t"
+        ],
+        [
+          "shatter",
+          "t"
+        ],
+        [
+          "visor",
+          "t"
+        ]
+      ]
+    },
+    "simulation": {
+      "before": 0,
+      "after": 423.06367152807593,
+      "time": 3
+    },
+    "pauseResume": true,
+    "otherCourses": [
+      {
+        "phase": "still",
+        "course": "Mirror Sound",
+        "glError": 0,
+        "triangles": 881692
+      },
+      {
+        "phase": "still",
+        "course": "Raincut Basin",
+        "glError": 0,
+        "triangles": 1651733
+      },
+      {
+        "phase": "still",
+        "course": "Ribfield",
+        "glError": 0,
+        "triangles": 1289238
+      }
+    ],
+    "courseMenu": true,
+    "hangar": {
+      "phase": "shop",
+      "glError": 0,
+      "loaded": [
+        [
+          "buttress",
+          "m"
+        ],
+        [
+          "outcrop",
+          "m"
+        ],
+        [
+          "escarpment",
+          "m"
+        ],
+        [
+          "shale",
+          "m"
+        ],
+        [
+          "scree",
+          "m"
+        ],
+        [
+          "boulder",
+          "m"
+        ],
+        [
+          "scrub",
+          "m"
+        ],
+        [
+          "buttress_far",
+          "m"
+        ],
+        [
+          "outcrop_far",
+          "m"
+        ],
+        [
+          "escarpment_far",
+          "m"
+        ],
+        [
+          "shale_far",
+          "m"
+        ],
+        [
+          "boulder_far",
+          "m"
+        ],
+        [
+          "scrub_far",
+          "m"
+        ],
+        [
+          "s_exhaust",
+          "a"
+        ],
+        [
+          "s_combustion",
+          "a"
+        ],
+        [
+          "s_flame",
+          "a"
+        ],
+        [
+          "s_spool",
+          "a"
+        ],
+        [
+          "s_weather",
+          "a"
+        ],
+        [
+          "s_intake",
+          "a"
+        ],
+        [
+          "s_brittle",
+          "a"
+        ],
+        [
+          "s_rush",
+          "a"
+        ],
+        [
+          "s_crush",
+          "a"
+        ],
+        [
+          "s_shatter",
+          "a"
+        ],
+        [
+          "s_spray",
+          "a"
+        ],
+        [
+          "s_clang",
+          "a"
+        ],
+        [
+          "s_glacier",
+          "a"
+        ],
+        [
+          "s_grate",
+          "a"
+        ],
+        [
+          "s_snap",
+          "a"
+        ],
+        [
+          "s_click",
+          "a"
+        ],
+        [
+          "s_pressure",
+          "a"
+        ],
+        [
+          "s_insects",
+          "a"
+        ],
+        [
+          "s_servo",
+          "a"
+        ],
+        [
+          "s_slam",
+          "a"
+        ],
+        [
+          "s_rub",
+          "a"
+        ],
+        [
+          "s_bell",
+          "a"
+        ],
+        [
+          "s_strike",
+          "a"
+        ],
+        [
+          "sky",
+          "t"
+        ],
+        [
+          "s_splash",
+          "a"
+        ],
+        [
+          "cracks",
+          "t"
+        ],
+        [
+          "noise",
+          "t"
+        ],
+        [
+          "dry",
+          "t"
+        ],
+        [
+          "grit",
+          "t"
+        ],
+        [
+          "seam",
+          "t"
+        ],
+        [
+          "rock",
+          "t"
+        ],
+        [
+          "schist",
+          "t"
+        ],
+        [
+          "river",
+          "t"
+        ],
+        [
+          "wetStone",
+          "t"
+        ],
+        [
+          "env",
+          "t"
+        ],
+        [
+          "metal",
+          "t"
+        ],
+        [
+          "fang",
+          "t"
+        ],
+        [
+          "scrubD",
+          "t"
+        ],
+        [
+          "scrubA",
+          "t"
+        ],
+        [
+          "shatter",
+          "t"
+        ],
+        [
+          "visor",
+          "t"
+        ],
+        [
+          "wash",
+          "p"
+        ],
+        [
+          "sound",
+          "p"
+        ],
+        [
+          "basin",
+          "p"
+        ],
+        [
+          "ribfield",
+          "p"
+        ],
+        [
+          "hauler",
+          "m"
+        ],
+        [
+          "chest",
+          "m"
+        ],
+        [
+          "sconce",
+          "m"
+        ],
+        [
+          "shopLamp",
+          "m"
+        ],
+        [
+          "stool",
+          "m"
+        ],
+        [
+          "tools",
+          "m"
+        ],
+        [
+          "shelf",
+          "m"
+        ],
+        [
+          "welder",
+          "m"
+        ],
+        [
+          "cloudy",
+          "t"
+        ],
+        [
+          "case",
+          "m"
+        ],
+        [
+          "drift",
+          "t"
+        ],
+        [
+          "corrosion",
+          "t"
+        ],
+        [
+          "ferrous",
+          "t"
+        ],
+        [
+          "skin",
+          "t"
+        ],
+        [
+          "shopProbe",
+          "t"
+        ],
+        [
+          "bayBase",
+          "t"
+        ],
+        [
+          "bayPanel",
+          "t"
+        ],
+        [
+          "rusted",
+          "t"
+        ],
+        [
+          "hardstand",
+          "t"
+        ],
+        [
+          "tarmac",
+          "t"
+        ],
+        [
+          "pillarStone",
+          "t"
+        ],
+        [
+          "bayRelief",
+          "t"
+        ],
+        [
+          "coil",
+          "t"
+        ],
+        [
+          "tide",
+          "t"
+        ],
+        [
+          "rake",
+          "t"
+        ],
+        [
+          "feather",
+          "t"
+        ],
+        [
+          "scales",
+          "t"
+        ],
+        [
+          "revel",
+          "t"
+        ],
+        [
+          "ember",
+          "t"
+        ],
+        [
+          "urchin",
+          "t"
+        ],
+        [
+          "manta",
+          "t"
+        ],
+        [
+          "petals",
+          "t"
+        ],
+        [
+          "owl",
+          "t"
+        ]
+      ]
+    },
+    "mobile": {
+      "width": 390,
+      "viewport": 390
+    }
+  },
+  "errors": [],
+  "consoleWarnings": [
+    "[.WebGL-0x1284003ad400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x1284003ad400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x1284003ad400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x1284003ad400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "externalRequests": []
+}

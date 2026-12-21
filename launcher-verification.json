@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "gameUnchanged": true,
+    "httpGameBytes": true,
+    "onlyGameExposed": true,
+    "headAndFavicon": true,
+    "busyPortHandled": true,
+    "autoBrowserCallback": true,
+    "serverSaveReload": true,
+    "flyButtonRaceRender": {
+      "phase": "countdown",
+      "course": "Sunspire Wash",
+      "glError": 0,
+      "triangles": 414343
+    }
+  },
+  "browserErrors": [],
+  "externalRequests": [],
+  "limits": "Python launcher verified on Linux with Chromium software WebGL2. Windows batch and macOS entry scripts included but not executed on their native OS. Diagnostic hook pauses simulation for race-render check; not a performance benchmark."
+}
