@@ -1,0 +1,40 @@
+{
+  "edition": "Metal Sug 4D - Phone Edition",
+  "version": "1.0.0",
+  "upstream": "https://t9t9.github.io/MetalSug4D/",
+  "upstreamCommit": "2302e2c8d647aa55befde066b07d8b8a707dae38",
+  "gameFile": "MetalSug4D.html",
+  "bytes": 4598607,
+  "sha256": "79876e5a0e9db9d411ff473e6cf5d0146e45df221f43970283e4c86c978c53ac",
+  "rebuildDeterministic": true,
+  "livePreviewBytesMatch": true,
+  "newGraphicsReductions": false,
+  "originalAdaptiveResolutionAndSoftwareFallbackRetained": true,
+  "added": [
+    "44px touch toolbar / view targets",
+    "safe-area and dynamic viewport CSS",
+    "80-120% control scale",
+    "left-handed layout",
+    "larger RTS commands calling original logic",
+    "input reset on rotate/page exit",
+    "context loss pause / restoration notice",
+    "stop idle game-loop polling",
+    "static scenery transform cache",
+    "hardware MSAA capability cache",
+    "reused actor membership and event lookup map"
+  ],
+  "reports": [
+    "phone-verification.json",
+    "visual-preservation.json",
+    "battle-verification.json",
+    "final-verification.json"
+  ],
+  "limitations": [
+    "No real-phone FPS/thermal benchmarking",
+    "No native Windows/macOS launcher execution",
+    "No physical iOS/Safari device test",
+    "Framebuffer equivalence sampled at two views under software WebGL, not all gameplay states",
+    "Full original renderer can still be demanding on phones"
+  ],
+  "rights": "Original attribution and notices retained. No overall upstream license established; no publication rights inferred."
+}

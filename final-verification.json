@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "unchangedSimulationAssetsShadersAudio": [
+      "battle.js",
+      "models.js",
+      "director.js",
+      "cels.js",
+      "grade.js",
+      "volumes.js",
+      "sunlight.js",
+      "effects.js",
+      "detonation.js",
+      "shrapnel.js",
+      "sound.js",
+      "score.js",
+      "motors.js",
+      "powder.js",
+      "foundry.js",
+      "foundry.bin",
+      "grenade.glb",
+      "title.webp",
+      "title.css",
+      "terrain.js",
+      "riverside.js",
+      "surface.js",
+      "portrait.js",
+      "badge.js",
+      "arcade.js",
+      "core.wasm"
+    ],
+    "localLauncherExactBytesAndRestrictedRoutes": true,
+    "largeRTSTouchCommandsRecruitCostsAndNoOverspend": true
+  },
+  "errors": [],
+  "status": "PASS",
+  "sha256": "79876e5a0e9db9d411ff473e6cf5d0146e45df221f43970283e4c86c978c53ac",
+  "bytes": 4598607
+}

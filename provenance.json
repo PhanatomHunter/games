@@ -1,0 +1,248 @@
+{
+  "source": "https://t9t9.github.io/MetalSug4D/",
+  "repository": "https://github.com/t9t9/MetalSug4D",
+  "commit": "2302e2c8d647aa55befde066b07d8b8a707dae38",
+  "license": "No overall repository license declared by GitHub metadata. Existing notices retained. No publication rights inferred.",
+  "originalFiles": [
+    {
+      "file": "original/Engine/Physics/ballistic.rs",
+      "bytes": 743,
+      "sha256": "5c3d2ee9565cea6ba05956162985ff8b409acd2ec2c19883c4e19897f9eee11d"
+    },
+    {
+      "file": "original/Engine/Physics/camera_spring.rs",
+      "bytes": 1433,
+      "sha256": "5f2c791e0280c5470e36a203df07538d2d6fc3276bc2b2f2c500f13edfe4b7cd"
+    },
+    {
+      "file": "original/Engine/Physics/drag.rs",
+      "bytes": 406,
+      "sha256": "38e1d32526d0ea40eab472e14ca5bcebbd4f210afa781c005b3a9c98a172294c"
+    },
+    {
+      "file": "original/Engine/Render/cloud_sheet.hpp",
+      "bytes": 1096,
+      "sha256": "11580005f059723a581c0a1892056df042900311417b5ca6dda99e6035903ecf"
+    },
+    {
+      "file": "original/Engine/Render/cloud_volume.hpp",
+      "bytes": 1303,
+      "sha256": "6700c21d368efa83668b6c3cbbb9ba7a0d5a57d1fd75a05dc2901c423ecf85bb"
+    },
+    {
+      "file": "original/Engine/Render/plume_field.hpp",
+      "bytes": 901,
+      "sha256": "435634687ef35b664593e8fbaea0bcc39037d9e911f8f351aa70402aaee8a929"
+    },
+    {
+      "file": "original/Engine/Render/wet_surface.hpp",
+      "bytes": 1475,
+      "sha256": "413195481b530c71f0ccaa4dcf9aadae38a55106ac1238aae715f4dd023d1828"
+    },
+    {
+      "file": "original/README.md",
+      "bytes": 5696,
+      "sha256": "63a41a7696baeed0826f2829cf01f7a656a762ae9d9d42cd00cd29f2d04ccf5f"
+    },
+    {
+      "file": "original/build/core.wasm",
+      "bytes": 4119,
+      "sha256": "df16d1dab623c197ed2246f0d3c1a4b7c4ede778ed5a6ced9131f1f2c03ce360"
+    },
+    {
+      "file": "original/pack.cjs",
+      "bytes": 1535,
+      "sha256": "c14c9e53239162532d1c8f530c11660ef993e21e0656c11140a89c83ba26c687"
+    },
+    {
+      "file": "original/package.json",
+      "bytes": 159,
+      "sha256": "7aeb3b0d324ffef37d79b149675056f5842dec4fb86cdd8d0779b0da2c63148a"
+    },
+    {
+      "file": "original/src/arcade.js",
+      "bytes": 4789,
+      "sha256": "26e417c79dc3283b530e3cfb8b8527d84a08de49fe9ebe23885ec74522b529c8"
+    },
+    {
+      "file": "original/src/atmosphere.cpp",
+      "bytes": 547,
+      "sha256": "b2d9225370ea37e59d057aceeff73f795730b3e1cc5434d65ad19d6957bcf826"
+    },
+    {
+      "file": "original/src/badge.js",
+      "bytes": 4527,
+      "sha256": "52e8e447892e3742d807aaebe8fdff1d2756163746b83cac0d6d38feb2d4948c"
+    },
+    {
+      "file": "original/src/battle.js",
+      "bytes": 26111,
+      "sha256": "3a4837df864ead5ad9bd8cc7959e0f29978b7b815c0f41d824c97de2a177a1c5"
+    },
+    {
+      "file": "original/src/cels.js",
+      "bytes": 11084,
+      "sha256": "e8fe4c75cefd45639e0e1fcfe12ca43c84143c25f612d756099a9548914f65a8"
+    },
+    {
+      "file": "original/src/detonation.js",
+      "bytes": 5412,
+      "sha256": "5ba7bcefbad56e915ab59d25b2680493d95921c353589c03a840ef7a7e9b4bf4"
+    },
+    {
+      "file": "original/src/director.js",
+      "bytes": 8705,
+      "sha256": "0ada71d30a68045b7c58f26cb2573b87c3b12acb74358da4bf005d589c46d03e"
+    },
+    {
+      "file": "original/src/display.js",
+      "bytes": 13721,
+      "sha256": "1df4cb0a3be9b4dd1b872a08ec28c92ab53f0d21a40802c38baa8aa91b17c359"
+    },
+    {
+      "file": "original/src/effects.js",
+      "bytes": 15868,
+      "sha256": "2ffff7652ef5bf007b65ac762ee22e89ee5deb8bd6ce8daa96d0a83ceede3b16"
+    },
+    {
+      "file": "original/src/foundry.bin",
+      "bytes": 4457186,
+      "sha256": "6ca3beb915bdfa0c0aa973d6e9e4b53e369f8f01f1cf474f00ff886f16a6a7f6"
+    },
+    {
+      "file": "original/src/foundry.js",
+      "bytes": 7068,
+      "sha256": "f5fc25f798a68026c6965da5ada92d7090ea42b9cae9e61614142625e280887e"
+    },
+    {
+      "file": "original/src/game.html",
+      "bytes": 10181,
+      "sha256": "14293c1b5624b81ce22ead10e920742cda16c81783dd5d7b0a0f4cf92a93bd15"
+    },
+    {
+      "file": "original/src/grade.js",
+      "bytes": 7059,
+      "sha256": "bbf72244b01f9774bc642f6bbe42c5aa0b3fee064099e590ec55be55943cc039"
+    },
+    {
+      "file": "original/src/grenade.glb",
+      "bytes": 147604,
+      "sha256": "9cdb3eb7c1b5f94fe665c013d66ddbdfe8d7f2c706c0184a7fe421a26b0d69f8"
+    },
+    {
+      "file": "original/src/hud.js",
+      "bytes": 23615,
+      "sha256": "b7bafcdcf5830f55912b7fe2a52f01f7d101f06a9caf2ad56387ea396ad48d4d"
+    },
+    {
+      "file": "original/src/main.js",
+      "bytes": 25724,
+      "sha256": "8b72e2a53a171ac04b931e0d6adf1b01caf20d126e3d86d0ffe0c09ccb20a8f0"
+    },
+    {
+      "file": "original/src/models.js",
+      "bytes": 102272,
+      "sha256": "05742a1d1f306f34d9aeb3eab724d12f417d6aac19e0fac5cd8b2a1bac3e745d"
+    },
+    {
+      "file": "original/src/motors.js",
+      "bytes": 3758,
+      "sha256": "20729e3b45131dae3bd81b37d58473280f20aa95eb405320bbbffd675597b4bb"
+    },
+    {
+      "file": "original/src/portrait.js",
+      "bytes": 3940,
+      "sha256": "e72af42981b809c596f98afd0559b10d16646272fe7738c9bc1b1d8c34fa3cf3"
+    },
+    {
+      "file": "original/src/powder.js",
+      "bytes": 4262,
+      "sha256": "fb627e6144ea9eda40fcf551f5171ee2e59e20214d1d9301d344494dab27fdb7"
+    },
+    {
+      "file": "original/src/riverside.js",
+      "bytes": 1963,
+      "sha256": "927d99c39c1da38b7c4feafbc9a18eb082072ffd32d1ff782e2cb6dbd9d5d830"
+    },
+    {
+      "file": "original/src/score.js",
+      "bytes": 4167,
+      "sha256": "f5ea5546755153ba4b12fa804d48a4eda776924f5d03b9236d7b3839b3d6305e"
+    },
+    {
+      "file": "original/src/shrapnel.js",
+      "bytes": 5530,
+      "sha256": "2a1049415b7de8b004e4ac4b8b37d3be872b3a6fd15e28ab6592f9788a8065e5"
+    },
+    {
+      "file": "original/src/sound.js",
+      "bytes": 10117,
+      "sha256": "53e53ed4e1d04c9006a2d21acc8b827c7f458e118970e68f66a7e0b6baa53cb9"
+    },
+    {
+      "file": "original/src/sunlight.js",
+      "bytes": 2881,
+      "sha256": "374bd671e46ac37b8a447a214f1006aa7c31ca2e1984c958300e8950e1fab0b4"
+    },
+    {
+      "file": "original/src/surface.js",
+      "bytes": 4902,
+      "sha256": "6b251bd9e734b65fe045a80abb304445274bf9179f1e56992dfd916887920841"
+    },
+    {
+      "file": "original/src/terrain.js",
+      "bytes": 7954,
+      "sha256": "5f4eac36b4b254a69139ee2cd5a1f365dcf3574f5459bd205356f142536df969"
+    },
+    {
+      "file": "original/src/title.css",
+      "bytes": 6687,
+      "sha256": "e71f95810ba3736bd6bb7c0f7b1d620c345c11c70b495745dc4fec652446710a"
+    },
+    {
+      "file": "original/src/title.webp",
+      "bytes": 596986,
+      "sha256": "372bae6754885975f511a6a16fa5b78e65d0229079ea955b5b5ffe9a240018f5"
+    },
+    {
+      "file": "original/src/volumes.js",
+      "bytes": 8725,
+      "sha256": "57be5a5a3732dbfc23e2aab934e2cff0499b5855e6bc07afa05ec23a21b37bc7"
+    },
+    {
+      "file": "original/src/world.js",
+      "bytes": 52880,
+      "sha256": "2760afe860f3d11b8f65edea18cd1359cf499760b74ea3e529524307980f306c"
+    },
+    {
+      "file": "original/tests/battle.mjs",
+      "bytes": 6918,
+      "sha256": "b4061e4fd9cf1394a0cada8360ed6b5489ca3466d969d471f1b237f7b7b3fc2c"
+    },
+    {
+      "file": "original/tests/medkit.cjs",
+      "bytes": 1671,
+      "sha256": "6359eac38714dbeddb3ec7e15ce3b29d5b7e374bfb9980a2c7a9ff6c355002a7"
+    },
+    {
+      "file": "original/tests/mobile.cjs",
+      "bytes": 3055,
+      "sha256": "4072ee441286727a8cb8a766e373fce0ef88947ad6e8027b9c88c0e608fed711"
+    },
+    {
+      "file": "original/tests/mouse.cjs",
+      "bytes": 3818,
+      "sha256": "2b2fa5bce57b025562182950b9c3e65aaa1c8bac12decb1d485097b46951a856"
+    },
+    {
+      "file": "original/tests/play.cjs",
+      "bytes": 10431,
+      "sha256": "82aebb9513dc339d71a0f01126bc398c85f750b365124b509e608ca644d2175a"
+    },
+    {
+      "file": "original/tests/title.cjs",
+      "bytes": 3087,
+      "sha256": "71be2238740d36f1e433cd533191ecedb29313882e3c38d0bc6f5789e8bd66a5"
+    }
+  ]
+}

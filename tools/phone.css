@@ -1,0 +1,39 @@
+/* Ergonomics only: original render resolution, effects and scene are unchanged. */
+html,body{overscroll-behavior:none;width:100%;height:100%;height:100dvh}
+#front,#modal,#boot{height:100%;height:100dvh}
+#modal{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#box{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 14px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#phoneSettings{display:none;text-align:left;margin:16px 0 0;border:1px solid #ffffff35;padding:12px;color:#f5e8cc;font-size:14px}
+.touch #phoneSettings{display:block}
+#phoneSettings legend{color:#ffce71;font:bold 12px monospace;letter-spacing:.09em;padding:0 6px}
+#phoneSettings label{display:flex;align-items:center;justify-content:space-between;min-height:32px;gap:10px}
+#phoneSettings #controlSize{width:100%;height:36px;accent-color:#ffbc44;touch-action:pan-x}
+#phoneSettings .phoneCheck{justify-content:flex-start;min-height:44px}
+#phoneSettings input[type=checkbox]{width:22px;height:22px;accent-color:#ffbc44}
+#phoneSettings p{font-size:12px;line-height:1.45;color:#c8c6b5;margin:8px 0 0}
+#phoneStatus:empty{display:none}
+.touch #controls{top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));gap:4px}
+.touch #controls button{width:44px;min-height:44px}
+.touch.onTitle #controls{left:max(10px,env(safe-area-inset-left));right:auto;top:max(8px,env(safe-area-inset-top))}
+.touch:not(.rts) #pad{--key:calc(clamp(52px,min(14vw,16vh),78px) * var(--phone-scale,1));--base:calc(64px + env(safe-area-inset-bottom))}
+#stick i{will-change:transform;pointer-events:none}
+#stick svg{pointer-events:none}
+.touch #stick{left:max(18px,env(safe-area-inset-left))}
+.touch #actions{right:max(18px,env(safe-area-inset-right));gap:10px}
+.touch.left-handed #stick{left:auto;right:max(18px,env(safe-area-inset-right))}
+.touch.left-handed #actions{right:auto;left:max(18px,env(safe-area-inset-left))}
+.touch #bar{max-width:calc(100% - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right)));overflow-x:auto;overflow-y:hidden;justify-content:flex-start;bottom:max(6px,env(safe-area-inset-bottom));touch-action:pan-x;scrollbar-width:none;overscroll-behavior-x:contain}
+.touch #bar::-webkit-scrollbar{display:none}
+.touch #bar button{flex:0 0 auto;min-width:44px;min-height:44px;height:44px}
+.touch #bar #style{min-width:58px}
+.touch.rts #bar{top:calc(max(8px,env(safe-area-inset-top)) + 50px);bottom:auto}
+.touch #resume,.touch #home{min-height:44px}
+.touch #front footer{bottom:max(4%,calc(env(safe-area-inset-bottom) + 8px))}
+@media(max-height:370px) and (orientation:landscape){
+ .touch:not(.rts) #pad{--key:calc(50px * var(--phone-scale,1));--base:calc(60px + env(safe-area-inset-bottom))}
+}
+
+#rtsTouchCommands{display:none}
+.touch.rts:not(.onTitle) #rtsTouchCommands{position:absolute;display:flex;gap:5px;left:50%;transform:translateX(-50%);bottom:calc(min(13.8889vw,25vh) + max(10px,env(safe-area-inset-bottom)));max-width:calc(100% - 20px)}
+#rtsTouchCommands button{min-width:64px;min-height:44px;padding:0 8px;border:1px solid #b9ab80;border-radius:3px;background:linear-gradient(#3a3d37ee,#151915ee);color:#ffe5a0;font:bold 12px Arial;white-space:nowrap}
+#rtsTouchCommands button:active{background:#8b672c}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "finalArtifactSha256": "79876e5a0e9db9d411ff473e6cf5d0146e45df221f43970283e4c86c978c53ac",
+  "reports": [
+    "phone-verification.json",
+    "visual-preservation.json",
+    "battle-verification.json",
+    "final-verification.json"
+  ],
+  "allModeTouchSuite": "Passed core phone patch; final mission-counter positioning and additive RTS command dock tested separately in final-verification.json",
+  "visualPreservation": "Raw framebuffer checksums and triangle counts match original at fixed input/time in views 1 and 4",
+  "battleSourceUnchanged": true,
+  "notes": [
+    "No real-phone FPS/thermal benchmarking",
+    "No native Windows/macOS launcher execution",
+    "No physical iOS/Safari device test",
+    "Framebuffer equivalence sampled at two views under software WebGL, not all gameplay states",
+    "Full original renderer can still be demanding on phones"
+  ]
+}

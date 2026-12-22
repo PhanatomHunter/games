@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "upstreamTest": "original/tests/battle.mjs",
+  "stdout": "JS run lost 34.20 8250\nJS fight won 28.07 36850\nJS tank won 32.12 35350\nJS cycle won 28.90 36850\nJS rts won 26.52 32850\nWASM run lost 34.20 8250\nWASM fight won 28.07 36850\nWASM tank won 32.12 35350\nWASM cycle won 28.90 36850\nWASM rts won 26.52 32850\n",
+  "notes": "Unmodified battle.js checked using JS and original WASM. Run deliberately loses; fight/tank/cycle/RTS strategies win. No gameplay balance changes."
+}

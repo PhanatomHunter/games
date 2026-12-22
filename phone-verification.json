@@ -1,0 +1,18 @@
+{
+  "method": "Offline Chromium software WebGL2, touch emulation. Not real-phone FPS testing. Original renderer software-GPU fallback unchanged.",
+  "checks": {
+    "offlineBoot": true,
+    "boardExitJumpGrenade": true,
+    "simultaneousMoveFireRelease": true,
+    "idlePauseAndLeftHanded": true,
+    "allEightModes": true,
+    "touchLook": true,
+    "styleToggle": true,
+    "fourViewportBoundsAnd44pxTargets": true,
+    "pointerCancel": true,
+    "preferenceReloadAndIdleTitle": true
+  },
+  "errors": [],
+  "externalRequests": [],
+  "status": "PASS"
+}

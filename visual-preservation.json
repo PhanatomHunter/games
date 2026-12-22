@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "method": "Same seeded RNG, fixed startup clock, two controlled frames, 640x360 offline Chromium software WebGL2. Raw scene framebuffer hashes and triangle counts compared against unmodified upstream. Does not assess real hardware speed or all eight views visually.",
+  "checks": [
+    {
+      "mode": 1,
+      "identicalFramebufferHash": 138553821,
+      "width": 640,
+      "height": 360,
+      "triangles": 591909,
+      "glError": 0,
+      "originalMaxSampleQueries": 1,
+      "optimizedMaxSampleQueries": 1,
+      "frozenTransforms": 11
+    },
+    {
+      "mode": 4,
+      "identicalFramebufferHash": 675598024,
+      "width": 640,
+      "height": 360,
+      "triangles": 1278980,
+      "glError": 0,
+      "originalMaxSampleQueries": 1,
+      "optimizedMaxSampleQueries": 1,
+      "frozenTransforms": 11
+    }
+  ]
+}
