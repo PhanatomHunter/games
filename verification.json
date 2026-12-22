@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "finalGameSha256": "bd59618bcd32208fd41d5387bac674b0bdc15f3b9f343a5d1589a52a2a0c33b0",
+  "phoneChecksPassed": 21,
+  "reports": [
+    "preservation-verification.json",
+    "phone-verification.json",
+    "launcher-verification.json"
+  ],
+  "nativeSectors": 256,
+  "nativeSolids": 96425,
+  "probeGraphics": "Actual initial and screenshot-probe full pipeline, original PERF preset, Android touch emulation, GL error zero",
+  "simulationGraphicsMethod": "Other functional-test frames suppress draw submission only in the external diagnostic harness; original physics/camera/streaming remain active. Packaged renderer is unchanged.",
+  "limitations": [
+    "No physical phone FPS/heat/battery benchmark",
+    "No native Safari/iOS execution",
+    "No native Windows/macOS launcher execution",
+    "Not every quality preset rendered or every possible flight path tested"
+  ],
+  "screenshotFiles": [
+    "phone-day.png",
+    "phone-first-person.png",
+    "phone-landscape.png",
+    "phone-portrait.png",
+    "phone-settings.png",
+    "phone-title.png",
+    "phone-walking.png"
+  ]
+}

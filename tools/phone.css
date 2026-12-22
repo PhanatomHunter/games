@@ -1,0 +1,41 @@
+/* Device ergonomics. No renderer, tier, texture, LOD or effect reductions. */
+html,body{overscroll-behavior:none;height:100%;height:100dvh}
+html:has(body.phone #settings[open]),body.phone:has(#settings[open]){touch-action:pan-y}
+#settings{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#phoneOptions{display:none;border:1px solid #d2bc8244;border-radius:6px;padding:10px 12px;margin:12px 0;text-align:left;font-size:13px}
+.phone #phoneOptions{display:block;grid-column:1/-1;grid-row:auto}
+#phoneOptions legend{font:600 11px Arial;color:var(--gold);letter-spacing:.1em;padding:0 5px}
+#phoneOptions label{display:flex;justify-content:space-between;align-items:center;min-height:30px;gap:10px}
+#phoneOptions input[type=range]{height:40px;width:100%;accent-color:var(--gold);touch-action:pan-x}
+#phoneOptions .check{justify-content:flex-start;min-height:44px}
+#phoneOptions input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+#phoneOptions p{font:12px/1.5 Arial;margin:8px 0;color:#b4c7d3;white-space:normal}
+#phoneOptions button{border:1px solid #d2bc8260;border-radius:4px;min-height:44px;font:12px Arial;padding:4px 9px;margin:4px 4px 0 0;color:var(--gold)}
+.phone header{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top))}
+.phone nav{gap:5px}.phone nav button{width:44px;height:44px;min-width:44px;min-height:44px}
+.phone .brand svg{width:28px}.phone .brand{gap:5px}.phone .brand h1{font-size:12px;letter-spacing:.09em}
+.phone #titleScreen nav{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+.phone #choices button{min-height:44px}
+.phone #touch{--key:calc(clamp(54px,min(15vw,16vh),68px) * var(--phone-scale,1));--stick:calc(clamp(96px,min(27vw,29vh),122px) * var(--phone-scale,1))}
+body.phone.started #touch{display:block;left:max(18px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right));height:var(--stick);bottom:calc(66px + env(safe-area-inset-bottom));pointer-events:none}
+.phone #stick{position:absolute;left:0;bottom:0;margin:0;width:var(--stick);height:var(--stick);border-radius:50%;display:grid;place-items:center;background:#07131b66;border:1px solid #f8e9c47d;pointer-events:auto;touch-action:none}
+.phone #stick b{pointer-events:none;width:37%;height:37%;border-radius:50%;background:linear-gradient(#e9d6a654,#09131c91);border:1px solid #ffebc1b3;will-change:transform}
+.phone #touch button{position:absolute;bottom:0;width:var(--key);height:var(--key);min-width:44px;min-height:44px;font:600 12px Arial;touch-action:none}
+.phone #boost{right:0}.phone #brake{right:calc(var(--key) + 12px)}
+.phone #touch button.down{background:#886c328c;border-color:#ffe4ad;box-shadow:0 0 14px #efc58244}
+.phone.phone-left #stick{left:auto;right:0}.phone.phone-left #boost{right:auto;left:0}.phone.phone-left #brake{right:auto;left:calc(var(--key) + 12px)}
+.phone footer{left:max(15px,env(safe-area-inset-left));right:max(15px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+body.phone.started #takeoff{display:flex;top:calc(max(10px,env(safe-area-inset-top)) + 54px);bottom:auto;left:auto;right:max(12px,env(safe-area-inset-right));transform:none}
+body.phone.started:not([data-travel=fly]) #takeoff{display:none}
+.phone #go,.phone #pilot{min-height:44px;font-size:12px}
+.phone #pilot{padding:7px 12px}.phone #pilot kbd{display:none}
+.phone #help,.phone #walkHelp{display:none!important}
+.phone #settings .actions button,.phone #tiers button,.phone .effects button{min-height:44px}
+.phone #settings small{line-height:1.5}
+@media(max-width:379px){.phone .brand h1{display:none}}
+@media(max-height:805px) and (min-width:655px){
+ .phone #settings[open]{display:grid;grid-template-columns:1fr 1.2fr}
+ .phone #settings #phoneOptions{grid-column:1/-1;grid-row:7}
+ .phone #settings dl{white-space:normal}
+}
+@media(max-width:654px){.phone #settings[open]{display:block;width:min(94vw,460px);padding:16px}.phone #settings dl{font-size:12px}.phone #settings dd{white-space:normal}.phone #settings .effects{flex-wrap:wrap}.phone #settings .effects button{flex-basis:45%}}

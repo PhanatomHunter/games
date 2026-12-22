@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07131d"><title>Nightrook</title>
+<style>/* STYLE */</style></head>
+<body class="lobby">
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="raven" viewBox="0 0 76 56"><path fill="currentColor" d="M74 18l-12-2-8 5-4 11-13 8-7 11-1-9-9 4 6-9L0 7l22 11L8 0l36 19 8-7 11 .2z"/><path fill="#101b22" d="M22 18l18 6 7 7-11-7zM26 37l14-3 8-5-8 8-10 4z"/><path d="M60 14.6l-4 .3 1.5 1.2z" fill="#102637"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16.5 9l5 6m0-6-5 6"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q3.6 4 0 8m2.8-11q6 7 0 14"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.3" stroke-linecap="butt" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="quill" viewBox="0 0 32 36"><path d="M3 33 21 11M7 28C6 20 11 6 29 2q0 9-4 14l-6 2 4 .8q-5 7-16 9Z" stroke-width="1.65"/><path d="M7 27Q8 8 28 3Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="speed" viewBox="0 0 24 24"><path d="M3 17a10 10 0 1 1 18 0M12 14l6-7M4 9l2 1m6-6v2m-5 9H5m14 0h-2"/><circle cx="12" cy="14" r="1.4"/></symbol>
+<symbol id="land" viewBox="0 0 24 24"><path d="M3 20h18M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="launch" viewBox="0 0 24 24"><path d="M3 20h18M12 3v12M7 8l5-5 5 5"/></symbol>
+<symbol id="lens" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="height" viewBox="0 0 24 24"><path d="M4 19h16M12 4v12M6.5 10 12 4l5.5 6M8 15l4-4 4 4"/></symbol>
+</defs></svg>
+<canvas id="game" tabindex="0" aria-label="Nightrook · Crow Flight"></canvas>
+<div id="veil"></div>
+<header class="hud">
+<div class="brand"><svg><use href="#raven"/></svg><h1>NIGHTROOK</h1></div>
+<div id="compass"><div id="belt"></div><b></b></div>
+<nav>
+<button id="perch" aria-label="Land or take off" aria-pressed="false" title="Land nearby (G)"><svg><use href="#land"/></svg></button>
+<button id="view" aria-label="Switch view" aria-pressed="false" title="Switch to first person (V)"><svg><use href="#lens"/></svg></button>
+<button id="sound" title="Toggle sound (M)" aria-label="Toggle sound"><svg><use href="#vol"/></svg></button>
+<button id="wide" title="Fullscreen (F)" aria-label="Fullscreen"><svg><use href="#full"/></svg></button>
+<button id="menu" title="Pause and controls (Esc)" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+</nav></header>
+<footer class="hud">
+<section class="meters"><div title="Speed"><svg><use href="#speed"/></svg><strong id="velocity">0</strong><small>km/h</small></div><i></i><div title="Altitude"><svg><use href="#height"/></svg><strong id="altitude">128</strong><small>m</small></div></section>
+<div class="score" title="Collect 7 golden feathers to summon a flock"><svg><use href="#quill"/></svg><strong id="count">0</strong><span>/</span><small>7</small></div>
+</footer>
+<div id="takeoff" class="hud"><button id="go"><kbd>SPACE</kbd><span>Start Flight</span></button><button id="pilot" aria-pressed="false"><kbd>Z</kbd><span id="mode">Autopilot</span></button></div>
+<div id="help" class="hud"><span><kbd>A</kbd><kbd>D</kbd> Turn</span><span><kbd>W</kbd> Climb</span><span><kbd>S</kbd> Dive</span><span><kbd>Shift</kbd> Boost</span><span><kbd>X</kbd> Brake</span><span><kbd id="hintKey">G</kbd> <span id="hintMode">Land</span></span><span><kbd>V</kbd> View</span><span><kbd>T</kbd> Time</span><span><kbd>RMB</kbd> Orbit</span></div>
+<div id="walkHelp" class="hud"><span><kbd>WASD</kbd> Walk</span><span><kbd>V</kbd> View</span><span><kbd>SPACE</kbd> Take off</span></div>
+<aside id="toast" aria-live="polite"></aside>
+<div id="touch" class="hud"><div id="stick"><b></b></div><button id="brake">Brake</button><button id="boost">Boost</button></div>
+<output id="telemetry" class="hud" hidden></output>
+<dialog id="settings">
+<div class="divider"><svg><use href="#raven"/></svg></div><h2>Paused</h2>
+<p>Collect seven golden feathers in the alleys<br>and a flock of crows will join you.</p>
+<dl>
+<dt>Toggle autopilot</dt><dd>Z</dd>
+<dt>Turn left / right</dt><dd>A · D / ← · →</dd>
+<dt>Time of day</dt><dd><button id="clock" title="Change time of day (T)"><span id="period">Night</span> T</button></dd>
+<dt>Boost / Brake</dt><dd>Shift · X</dd>
+<dt>Climb / Dive</dt><dd>W · S / E · Q / ↑ · ↓</dd>
+<dt>Land / Walk / Take off</dt><dd>G / WASD / Space</dd>
+<dt>Switch view</dt><dd>V</dd>
+<dt>Orbit / Zoom / Reset</dt><dd>RMB drag · Wheel · C or WASD</dd>
+<dt>Steer / Look on foot</dt><dd>LMB drag</dd>
+<dt>HUD / Sound</dt><dd>H · M</dd>
+<dt>Pause</dt><dd>Esc / P</dd>
+</dl>
+<section id="graphics" aria-label="Graphics settings">
+<div class="status"><b>Graphics quality</b><span id="currentTier"></span></div>
+<div id="tiers" role="group" aria-label="Quality preset">
+ <button data-tier="AUTO">AUTO</button><button data-tier="ULTRA">ULTRA</button><button data-tier="HIGH">HIGH</button><button data-tier="MEDIUM">MEDIUM</button><button id="quality" data-tier="PERF">PERF</button>
+</div>
+<div class="effects"><button id="focus">Depth of field <b></b></button><button id="motion">Motion blur <b></b></button><button id="storm" title="Lightning (L)">Storm <b>On</b></button><button id="meter" title="Show performance in flight">Stats <b>F3</b></button></div>
+<details><summary id="perfdata"></summary><div id="adapter"></div><div id="residency"></div><div id="gpuDetail"></div></details>
+</section>
+<div class="row"><span>Distance <b id="distance">0 m</b></span><span>Feathers <b id="total">0</b></span></div>
+<div class="actions"><button id="home" title="Reset progress and return to the title screen">Title</button><button id="restart">Restart</button><button id="resume">Resume</button></div>
+<small>♪ Petrichor · Scott Buckley · CC BY 4.0<br> www.scottbuckley.com.au</small>
+</dialog>
+<section id="titleScreen" aria-label="Nightrook title screen">
+ <div class="showers" aria-hidden="true"></div>
+ <nav aria-label="Display and sound"><button id="titleSound" aria-label="Toggle sound" title="Toggle sound (M)"><svg><use href="#vol"/></svg></button><button id="titleFull" aria-label="Fullscreen" title="Fullscreen (F)"><svg><use href="#full"/></svg></button></nav>
+ <div class="titleBlock">
+  <div class="tagline">NIGHT FLIGHT</div>
+  <div class="wordmark" role="heading" aria-level="1">NIGHTROOK</div>
+  <div id="choices">
+   <button id="flyNow"><svg><use href="#quill"/></svg>Start Flight</button>
+   <button id="flyAuto"><svg><use href="#quill"/></svg>Autopilot</button>
+   <button id="configure"><svg><use href="#quill"/></svg>Controls &amp; Settings</button>
+  </div>
+  <div id="load"><span>Loading the city…</span><div></div></div>
+ </div>
+ <div class="titleFoot"><span><kbd>↑</kbd> <kbd>↓</kbd> Navigate  <kbd>Enter</kbd> Select</span><small>KOWLOON WALLED CITY</small></div>
+</section>
+<!-- LICENSE --><script>/* APP */</script></body></html>

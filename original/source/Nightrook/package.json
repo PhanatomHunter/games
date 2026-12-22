@@ -1,0 +1,6 @@
+{
+  "name":"nightrook","private":true,"version":"1.0.0","type":"module",
+  "scripts":{"build":"pwsh -NoProfile -File build.ps1","pack":"node tools/pack.cjs","test":"node tools/verify.cjs"},
+  "dependencies":{"three":"0.180.0"},"devDependencies":{"esbuild":"0.28.2","playwright-core":"1.56.1"}
+}
+

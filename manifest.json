@@ -1,0 +1,33 @@
+{
+  "edition": "Nightrook - Phone Edition",
+  "version": "1.0.0",
+  "originalCreator": "t9t9",
+  "upstreamCommit": "3343c9c0db77ab70e43ee98f0b5cd6ba712a453a",
+  "entry": "Nightrook.html",
+  "bytes": 32577872,
+  "sha256": "bd59618bcd32208fd41d5387bac674b0bdc15f3b9f343a5d1589a52a2a0c33b0",
+  "optionalEntries": [
+    "Rooftops.html",
+    "Corvus.html"
+  ],
+  "deterministicRebuildMatches": true,
+  "livePreviewBytesMatch": true,
+  "originalSourcesModified": [
+    "Nightrook/src/main.js",
+    "Nightrook/src/game.css",
+    "Nightrook/src/index.html"
+  ],
+  "originalCopiedSourcesUnchanged": 45,
+  "newModule": "Nightrook/src/phone.js",
+  "qualityProfilesUnchanged": true,
+  "originalAssetHashesVerified": true,
+  "originalWasmUnchanged": true,
+  "newGraphicsDowngrades": false,
+  "originalAdaptiveQualityRetained": true,
+  "verification": [
+    "preservation-verification.json",
+    "phone-verification.json",
+    "launcher-verification.json"
+  ],
+  "rights": "Original creator/credits retained. Overall license not established; no republication/resale rights inferred."
+}

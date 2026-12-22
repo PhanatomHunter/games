@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": {
+    "Nightrook.html": "exact bytes",
+    "Corvus.html": "exact bytes",
+    "Rooftops.html": "exact bytes",
+    "restrictedRoutes": true,
+    "headAndNoCache": true
+  },
+  "limitations": "Python server tested on Linux. Native Windows/macOS entry scripts and a physical LAN phone were not exercised."
+}

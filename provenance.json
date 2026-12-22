@@ -1,0 +1,409 @@
+{
+  "source": "https://t9t9.github.io/Nightrook/",
+  "repository": "https://github.com/t9t9/Nightrook",
+  "commit": "3343c9c0db77ab70e43ee98f0b5cd6ba712a453a",
+  "license": "No overall repository license declared; original credits retained; no publication rights inferred.",
+  "files": [
+    {
+      "file": "original/README.md",
+      "bytes": 5027,
+      "sha256": "f106576c17a41cb05d76c9869f36eec2a86071f975cdb7cdd93302aeed070647"
+    },
+    {
+      "file": "original/source/Engine/Physics/camera_spring.rs",
+      "bytes": 1433,
+      "sha256": "5f2c791e0280c5470e36a203df07538d2d6fc3276bc2b2f2c500f13edfe4b7cd"
+    },
+    {
+      "file": "original/source/Engine/Physics/orbit_flight.rs",
+      "bytes": 3404,
+      "sha256": "49fc161363e2f737e21476f994d2d2ddd6a699e5dc3e4b9ed9f3aa04c95bcdaf"
+    },
+    {
+      "file": "original/source/Engine/Physics/wing_flight.rs",
+      "bytes": 3263,
+      "sha256": "90704e2beeb4a4fea188f22847e0069c68a487e3351cc3d223a7a63b8852c471"
+    },
+    {
+      "file": "original/source/Engine/Render/cloud_volume.hpp",
+      "bytes": 1303,
+      "sha256": "6700c21d368efa83668b6c3cbbb9ba7a0d5a57d1fd75a05dc2901c423ecf85bb"
+    },
+    {
+      "file": "original/source/Engine/Render/stacked_bays.hpp",
+      "bytes": 2869,
+      "sha256": "1887c034f1b839032084191ab8c7f795fa7790134342feb09c35ea7410949b89"
+    },
+    {
+      "file": "original/source/Engine/Render/street_radiance.hpp",
+      "bytes": 4174,
+      "sha256": "73a26b676a7188284b62264a75a995fbbafd4c4da8e88c26268be8b333e42102"
+    },
+    {
+      "file": "original/source/Engine/Render/web/backend.mjs",
+      "bytes": 6316,
+      "sha256": "e6e22e1dd23b2e4bf38a5adbb5708ddb1dd22296c6363f81a930e27bdb0f03d4"
+    },
+    {
+      "file": "original/source/Engine/Render/web/graph.mjs",
+      "bytes": 2211,
+      "sha256": "c9a34450b31f43f9f88e356c14a02b7ed88f670bce61a028b5b3cbf569fd4134"
+    },
+    {
+      "file": "original/source/Engine/Render/web/quality.mjs",
+      "bytes": 4351,
+      "sha256": "9652086c6719ad944bf95e6e1e9e3ed001e79bca3b234921c1c9c0b19dcede69"
+    },
+    {
+      "file": "original/source/Engine/Render/web/stream.mjs",
+      "bytes": 4153,
+      "sha256": "0abef516ac6743171c46be8e5ffc38a86f0a550bd65bf872b211ed13b6ab47a2"
+    },
+    {
+      "file": "original/source/Engine/Render/web/textures.mjs",
+      "bytes": 2544,
+      "sha256": "7515a07adb42d56af40503ff99bfd3a1c034a8c701e9cae3e182f17772586175"
+    },
+    {
+      "file": "original/source/Engine/Render/web/volume.mjs",
+      "bytes": 3710,
+      "sha256": "9e42850fb20642c3b5b06df7f2213dcd608ea99fa7f2c2943b24b4ad2f326212"
+    },
+    {
+      "file": "original/source/Engine/Render/wet_surface.hpp",
+      "bytes": 1475,
+      "sha256": "413195481b530c71f0ccaa4dcf9aadae38a55106ac1238aae715f4dd023d1828"
+    },
+    {
+      "file": "original/source/Nightrook/ConceptBoard/images/17.png",
+      "bytes": 3514845,
+      "sha256": "b95be0f1ade8a56c2d36108a284b156a984af359cb371eee816ba1e9b2d1cc00"
+    },
+    {
+      "file": "original/source/Nightrook/ConceptBoard/images/18.png",
+      "bytes": 3059864,
+      "sha256": "965ff9c4cfb8276a1a5a5720bc7c4867b4724536a2c50237d6f70dc919f1b4fa"
+    },
+    {
+      "file": "original/source/Nightrook/Rooftops.html",
+      "bytes": 356,
+      "sha256": "93dd95ca5953659c8fc5ed6a57503db8ac5af0aa00ff252f288ba060e913ad12"
+    },
+    {
+      "file": "original/source/Nightrook/assets/market.ogg",
+      "bytes": 226960,
+      "sha256": "ade4d8a272ff72c325cb0a654ea10b30eda2beff3ff248c8b658b5df9fb65329"
+    },
+    {
+      "file": "original/source/Nightrook/assets/patina.png",
+      "bytes": 4116957,
+      "sha256": "96d4b0fb1e8dc6270332d46f59ee7b24c10205310ff3ba45507e9032662f0f0e"
+    },
+    {
+      "file": "original/source/Nightrook/assets/petrichor.ogg",
+      "bytes": 3436483,
+      "sha256": "264129e0708238cee7437a503d4e1f94394b807d13810b8c8249bd0c9dcdbf0e"
+    },
+    {
+      "file": "original/source/Nightrook/assets/rain.ogg",
+      "bytes": 167238,
+      "sha256": "a8efa85f6003242add22930b69ad02349c5cf00f012a42e7e90ff1d3e1fb467a"
+    },
+    {
+      "file": "original/source/Nightrook/assets/rusty_corrugated_iron-Diffuse.jpg",
+      "bytes": 619706,
+      "sha256": "2525deb17323eefe39e8a90c6384033e31832b6aa9736bea27f81f4148508087"
+    },
+    {
+      "file": "original/source/Nightrook/assets/rusty_corrugated_iron-arm.jpg",
+      "bytes": 427876,
+      "sha256": "ae6da49b59bfe3e3eba5dd4c738a5f82e190c562e582f6680e89e0b1dc9c4674"
+    },
+    {
+      "file": "original/source/Nightrook/assets/rusty_corrugated_iron-nor_gl.jpg",
+      "bytes": 631058,
+      "sha256": "09f015ab44ff5e5a2f8e3f4718f2848df9eaa1ce42f184d361a5b902f200a216"
+    },
+    {
+      "file": "original/source/Nightrook/assets/shanghai_bund-hdri.hdr",
+      "bytes": 1640377,
+      "sha256": "77276a6b67cbf09611efc46e55871eead34e1fc6fa107db412207b91cf74697e"
+    },
+    {
+      "file": "original/source/Nightrook/assets/title.png",
+      "bytes": 2434381,
+      "sha256": "e177bb4d624a9a1261ef21bb36d410b0375c80d24f84612f1e387a4bd406b7c2"
+    },
+    {
+      "file": "original/source/Nightrook/assets/worn_cracked_plaster-Diffuse.jpg",
+      "bytes": 904928,
+      "sha256": "fdef86634dab6bd4ce9c9a45c0fd08bc4eb34beb06f066ea792535f839af9773"
+    },
+    {
+      "file": "original/source/Nightrook/assets/worn_cracked_plaster-arm.jpg",
+      "bytes": 565508,
+      "sha256": "e6a69f1328fec877cb22e62109569beeedaf1900703a7a00552e1e564ec9f4c3"
+    },
+    {
+      "file": "original/source/Nightrook/assets/worn_cracked_plaster-nor_gl.jpg",
+      "bytes": 784010,
+      "sha256": "fca821784699163097f55785f16f8bd702d2ba9f05af7f02a0ce530450d2ec06"
+    },
+    {
+      "file": "original/source/Nightrook/build/nightrook.wasm",
+      "bytes": 148579,
+      "sha256": "8da075a1b08511da11f464d8bbcf3fee9c15fb2d29046622c95cb59fef45611b"
+    },
+    {
+      "file": "original/source/Nightrook/build.ps1",
+      "bytes": 1733,
+      "sha256": "64c2fe8ef6f9d61c26b14c13fc9b46098eb7ecb316ba2ca98c30d2bfc6a731a1"
+    },
+    {
+      "file": "original/source/Nightrook/models/ac.glb",
+      "bytes": 87220,
+      "sha256": "6cbb22b80181b01b45caa7af7d4c9a2437ea6f78f1e99f9eac0327ed79299d96"
+    },
+    {
+      "file": "original/source/Nightrook/models/aerial.glb",
+      "bytes": 74816,
+      "sha256": "9900a4488103c8ba2384d6f4eb371ee45eb659b0e583ae878ff9d75af9bd949b"
+    },
+    {
+      "file": "original/source/Nightrook/models/cooler.glb",
+      "bytes": 185464,
+      "sha256": "d4fa655f88801ea5c7d72e706f452ab7bcc680386a2a9da262c603b44eee07c4"
+    },
+    {
+      "file": "original/source/Nightrook/models/cupboard.glb",
+      "bytes": 95512,
+      "sha256": "149d749fb7b2aa1d1eeb5e676f917a3367108646d3053e42e61779acd56fb3c1"
+    },
+    {
+      "file": "original/source/Nightrook/models/feed.glb",
+      "bytes": 50836,
+      "sha256": "6531f19e4ffd79a80be765be328c58033cebabbb87a51e9a098b6c5e171b9c4e"
+    },
+    {
+      "file": "original/source/Nightrook/models/produce.glb",
+      "bytes": 148020,
+      "sha256": "efdff1c1538314e19554ccaa13b74c5fa0705b99e007b75ae6f72f00ecc0b2e1"
+    },
+    {
+      "file": "original/source/Nightrook/models/rack.glb",
+      "bytes": 52048,
+      "sha256": "44a067bfe7e31da752324796307c0e1a9954fc2465f23938ee277739c783d94b"
+    },
+    {
+      "file": "original/source/Nightrook/models/sill.glb",
+      "bytes": 70564,
+      "sha256": "ae19322104ef01a750086d7f44d488b1d327a0331acd92ee63197861f9d3384a"
+    },
+    {
+      "file": "original/source/Nightrook/models/supper.glb",
+      "bytes": 145296,
+      "sha256": "4532c75fce0b41c5b70011fd6b9060adf0f5a0dfe9e310b526311499797225ab"
+    },
+    {
+      "file": "original/source/Nightrook/models/tank.glb",
+      "bytes": 98644,
+      "sha256": "902b702b05cffe8c4ebc740e79ad7221984f2dfa9f4002f598c6bf5f748c11b2"
+    },
+    {
+      "file": "original/source/Nightrook/models/yard.glb",
+      "bytes": 80032,
+      "sha256": "040d5cb6f02a17bb8756418e8c8f1014cb875d5ecf9ae6d9dc539576842cf033"
+    },
+    {
+      "file": "original/source/Nightrook/package.json",
+      "bytes": 298,
+      "sha256": "3754fb060997c116bf00f5d5d7dffdae826305d40cebdaf6358de72628d39eff"
+    },
+    {
+      "file": "original/source/Nightrook/src/blocks.cpp",
+      "bytes": 26280,
+      "sha256": "4fbac322f91586d9ec8c8303ba12c53c10ed1c5a3d3ae5b9ae52b62c2a271035"
+    },
+    {
+      "file": "original/source/Nightrook/src/crow-geometry.js",
+      "bytes": 11943,
+      "sha256": "88c1bdbf8ff722cf4ad1300a9a83135880315a4820e408896cc4d1e9c70dcbcd"
+    },
+    {
+      "file": "original/source/Nightrook/src/crow-wing.js",
+      "bytes": 7116,
+      "sha256": "a42c6434037c447b339397177eb4d776e606fc6c95ca9adee3f68f8f7e2ae3b8"
+    },
+    {
+      "file": "original/source/Nightrook/src/crow.js",
+      "bytes": 22403,
+      "sha256": "61a4c2dbd1f204136857034b90f1b9b1c8b8106543b53a89adb30deccac3caed"
+    },
+    {
+      "file": "original/source/Nightrook/src/engine/district.js",
+      "bytes": 4239,
+      "sha256": "853f41c96e3f9fb301d47a557dac9f96a6b7d67e62564d4e1639e563c8974399"
+    },
+    {
+      "file": "original/source/Nightrook/src/engine/district.worker.js",
+      "bytes": 480,
+      "sha256": "b901e213059f045ac8cf8e0ad4892f2731bff44fbb6f62a135717427ad89eb51"
+    },
+    {
+      "file": "original/source/Nightrook/src/engine/jobs.js",
+      "bytes": 1745,
+      "sha256": "98fa1861da1fcdb86336862cd0e94ebecda536caab1ea7142c3a1514fccaf166"
+    },
+    {
+      "file": "original/source/Nightrook/src/engine/post.js",
+      "bytes": 13380,
+      "sha256": "c54b24c6b5d8fdaf125b137cd2b058f2ae2dd27d9e2734b82e0329fdcf52c10b"
+    },
+    {
+      "file": "original/source/Nightrook/src/engine/roof-contact.js",
+      "bytes": 2584,
+      "sha256": "af81f481da3fa279cb4a350fbb7ece83e57175541fe2a56b8cc83faf0ee7aa49"
+    },
+    {
+      "file": "original/source/Nightrook/src/engine/runtime.js",
+      "bytes": 5629,
+      "sha256": "608589f64dc59a9b6f9c7f1f2ae5bc51c2b16d746213f0808cc6f56f318e1afe"
+    },
+    {
+      "file": "original/source/Nightrook/src/engine/visibility.js",
+      "bytes": 3688,
+      "sha256": "4ff012dd654a0d009796e24a5b9008c15c637fcf29e0ff542f893606cea62b51"
+    },
+    {
+      "file": "original/source/Nightrook/src/facade_layout.hpp",
+      "bytes": 4567,
+      "sha256": "3cd88dbe2028feb5ab3e33792490a82a5bed89b0b7b668cd068dbd62429baf0e"
+    },
+    {
+      "file": "original/source/Nightrook/src/game.css",
+      "bytes": 16319,
+      "sha256": "4acb02c0a47ebab74514459f0048681c8fd1cd193492fcd806eaf7be8db5b44b"
+    },
+    {
+      "file": "original/source/Nightrook/src/glazing.js",
+      "bytes": 2440,
+      "sha256": "acde8dd21088909f4354c9af0056cee7c41b8e45c337dfb8804e352a14b2f2f5"
+    },
+    {
+      "file": "original/source/Nightrook/src/index.html",
+      "bytes": 7144,
+      "sha256": "28495b7011d06e27819395820f35f8fa2a46b1e45a8b6cb72fc26afc134dfce6"
+    },
+    {
+      "file": "original/source/Nightrook/src/interiors.js",
+      "bytes": 2615,
+      "sha256": "74b7566626163eb5305a649a69dea3c06910b0b9fed97b17a4bf9412d5e54bab"
+    },
+    {
+      "file": "original/source/Nightrook/src/main.js",
+      "bytes": 21304,
+      "sha256": "b5b546098089d7fef254c2b8479c94b4d33e3fdbab7c0a2c487d2581008af1e8"
+    },
+    {
+      "file": "original/source/Nightrook/src/optics.js",
+      "bytes": 12034,
+      "sha256": "f1fdb1a2d2a3f88187cb44c18558061283885526dd419d589e4584122a69d5c8"
+    },
+    {
+      "file": "original/source/Nightrook/src/outbuildings.hpp",
+      "bytes": 10415,
+      "sha256": "d21ac0ebb98cf76fba5442c4174e280e9f8e5293b1ffbabb90ffe3412bffa0bc"
+    },
+    {
+      "file": "original/source/Nightrook/src/pilot.js",
+      "bytes": 4953,
+      "sha256": "327149a244a24c45e2ea726ef086f12a8aa250b9b3cfb70b9a9547d5961b1491"
+    },
+    {
+      "file": "original/source/Nightrook/src/plumes.js",
+      "bytes": 647,
+      "sha256": "8a6d0ed1f630f975dcea12e58843f29d6faba0a14e3ecc081b9f9fe1d2280ba9"
+    },
+    {
+      "file": "original/source/Nightrook/src/radiance.js",
+      "bytes": 529,
+      "sha256": "42b76121f2f99167f0f6491088fb8f388d8ec9796538ce499e2a9b3dee47798a"
+    },
+    {
+      "file": "original/source/Nightrook/src/rooftops.hpp",
+      "bytes": 21129,
+      "sha256": "cdb8ae397b19ac23d4b73c71cacfa87ef520e55b3bd9d0e6b7bb05db30cca4de"
+    },
+    {
+      "file": "original/source/Nightrook/src/roost.js",
+      "bytes": 8313,
+      "sha256": "d8679f71e3f2be2386210a389751f263c6641d4c7b6d0515ec88f01c5a651094"
+    },
+    {
+      "file": "original/source/Nightrook/src/senses.js",
+      "bytes": 9454,
+      "sha256": "33d93eb976d346a744e49e460466e3fb7ddbd0c2d15e161da32eec1757570e69"
+    },
+    {
+      "file": "original/source/Nightrook/src/solar.js",
+      "bytes": 2437,
+      "sha256": "8f59986787a12f58531b720d3dd0e9f92a98faecf4fb819d98028335a4abecc4"
+    },
+    {
+      "file": "original/source/Nightrook/src/storm.js",
+      "bytes": 8432,
+      "sha256": "76feb5b7088d7cfe1f66d48a97cbc56a2c3d338a06a66d60969e26a994b97c83"
+    },
+    {
+      "file": "original/source/Nightrook/src/study.html",
+      "bytes": 3523,
+      "sha256": "531087b03bad12ca9f85ec0981ad43fcb246df853e5e3710e5f6635ee31de02d"
+    },
+    {
+      "file": "original/source/Nightrook/src/study.js",
+      "bytes": 7211,
+      "sha256": "99e1522c299d2319bb736eb0ee19e4f956c6b17ce5e5157885977853d868c867"
+    },
+    {
+      "file": "original/source/Nightrook/src/surfaces.js",
+      "bytes": 30502,
+      "sha256": "a9d4608265bed96a3199a52844f219da7922da6b97d7b4377f17f5608e067a02"
+    },
+    {
+      "file": "original/source/Nightrook/src/view.js",
+      "bytes": 8149,
+      "sha256": "920e347fda8caf7a615c1c3c2bff78202a069ed54370c561d29d16e06b681382"
+    },
+    {
+      "file": "original/source/Nightrook/src/window-dressing.js",
+      "bytes": 2764,
+      "sha256": "d0f2ab55b3a4ab3e56c0a940830091fa8d80a7524c2480154dbdbf78e5f15b75"
+    },
+    {
+      "file": "original/source/Nightrook/src/window-lights.js",
+      "bytes": 2666,
+      "sha256": "53684d15b26f0db9758d8f2525895bf17b3f25c00bc84789f5883b91fd80d41f"
+    },
+    {
+      "file": "original/source/Nightrook/src/world.js",
+      "bytes": 15623,
+      "sha256": "094d7d89b78c67409e35a40597743cdb48b1f5416a3664ad61df39d47870dfde"
+    },
+    {
+      "file": "original/source/Nightrook/tools/pack.cjs",
+      "bytes": 3015,
+      "sha256": "220bcb697621bce5f5a2afc4dd4c041d411a90dddeee8c41db81a3d21e507b49"
+    },
+    {
+      "file": "original/source/Nightrook/tools/verify.cjs",
+      "bytes": 1678,
+      "sha256": "9fd15205cd062f69227f989e1c2a7f37e52a467561c0599f7710a144e71cfdd7"
+    }
+  ],
+  "publicPage": {
+    "url": "https://t9t9.github.io/Nightrook/",
+    "bytes": 32569175,
+    "sha256": "fc2f05335ceb74110cc4aa45cdc899a8bf27c2ad0f7061db6cef53ed7c89f048",
+    "note": "Unmodified public page hash recorded. ZIP retains original source/assets and modified playable build; redundant original compiled bundle omitted."
+  }
+}
